@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UniMəkan</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#080b12;
+    color:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:min(1100px,92%);
+    margin:auto;
+    padding:25px 0 70px;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 0 35px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:800;
+}
+
+.logo span{
+    opacity:.65;
+}
+
+.profile{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#151b26;
+    border:1px solid #293141;
+}
+
+.hero{
+    padding:35px 0 30px;
+}
+
+.hero h1{
+    font-size:clamp(40px,7vw,72px);
+    line-height:1.03;
+    margin:0;
+    letter-spacing:-2px;
+}
+
+.hero h1 span{
+    color:#8d98aa;
+}
+
+.hero p{
+    color:#9ca6b7;
+    font-size:19px;
+    line-height:1.6;
+    max-width:650px;
+    margin:22px 0 30px;
+}
+
+.search{
+    width:100%;
+    padding:18px 20px;
+    border-radius:15px;
+    border:1px solid #293141;
+    background:#111620;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.search:focus{
+    border-color:#647087;
+}
+
+.section{
+    margin-top:45px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:23px;
+    font-weight:700;
+}
+
+.see-all{
+    color:#8f99aa;
+    font-size:14px;
+}
+
+.communities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:17px;
+}
+
+.card{
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:20px;
+    padding:23px;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:#59657a;
+}
+
+.card-icon{
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    margin:0 0 9px;
+    font-size:19px;
+}
+
+.members{
+    color:#8993a5;
+    font-size:14px;
+}
+
+.create{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    margin-top:18px;
+    padding:17px;
+    border-radius:15px;
+    background:#f5f7fb;
+    color:#080b12;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+}
+
+.create:hover{
+    opacity:.9;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:55px;
+}
+
+.feature{
+    background:#0f141d;
+    border:1px solid #232b39;
+    border-radius:18px;
+    padding:22px;
+}
+
+.feature-icon{
+    font-size:27px;
+    margin-bottom:13px;
+}
+
+.feature h3{
+    margin:0 0 8px;
+    font-size:17px;
+}
+
+.feature p{
+    margin:0;
+    color:#8993a5;
+    font-size:14px;
+    line-height:1.5;
+}
+
+@media(max-width:650px){
+    .container{
+        width:94%;
+    }
+
+    .hero h1{
+        letter-spacing:-1px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<style>
+.create{
+    border:0;
+    cursor:pointer;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-box{
+    width:min(450px,100%);
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:22px;
+    padding:25px;
+}
+
+.modal-title{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.modal-box input,
+.modal-box textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#080b12;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+.modal-box textarea{
+    min-height:100px;
+    resize:none;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+}
+
+.modal-buttons button{
+    flex:1;
+    padding:14px;
+    border-radius:12px;
+    border:0;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.cancel{
+    background:#202735;
+    color:white;
+}
+
+.submit{
+    background:#f5f7fb;
+    color:#080b12;
+}
+
+.auth-tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.auth-tab{
+    flex:1;
+    padding:12px;
+    border:1px solid #293141;
+    border-radius:12px;
+    background:#202735;
+    color:#9ca6b7;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.auth-tab.active{
+    background:#f5f7fb;
+    color:#080b12;
+}
+
+.auth-error{
+    color:#ff6b6b;
+    font-size:14px;
+    margin:5px 0 12px;
+    min-height:18px;
+}
+
+.user-box{
+    text-align:center;
+}
+
+.user-name{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.logout{
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:#202735;
+    color:white;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.profile-btn{
+    border:1px solid #293141;
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+    <div class="logo">
+        UniMəkan <span>🎓</span>
+    </div>
+
+    <div class="profile">
+        <div class="icon">🔔</div>
+        <button class="icon profile-btn" onclick="openAuth()">👤</button>
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        Tələbələrin<br>
+        <span>öz məkanı.</span>
+    </h1>
+
+    <p>
+        İcmanı yarat, tələbələrlə söhbət et,
+        dərsləri paylaş və universitet həyatını
+        bir yerdə qur.
+    </p>
+
+    <input
+        class="search"
+        placeholder="🔎 İcma axtar..."
+    >
+
+</section>
+
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            🔥 Populyar icmalar
+        </div>
+
+        <div class="see-all">
+            Hamısına bax →
+        </div>
+
+    </div>
+
+
+    <div class="communities">
+
+        <div class="card">
+
+            <div class="card-icon">🎓</div>
+
+            <h3>
+                BDU Tələbələri
+            </h3>
+
+            <div class="members">
+                👥 428 üzv
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">💻</div>
+
+            <h3>
+                Azərbaycan Developer
+            </h3>
+
+            <div class="members">
+                👥 246 üzv
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🎮</div>
+
+            <h3>
+                Azərbaycan Gaming
+            </h3>
+
+            <div class="members">
+                👥 183 üzv
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">📚</div>
+
+            <h3>
+                Riyaziyyat 2026
+            </h3>
+
+            <div class="members">
+                👥 87 üzv
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button class="create" onclick="openCreate()">
+        ＋ Öz icmanı yarat
+    </button>
+
+<div id="createBox" class="modal">
+    <div class="modal-box">
+        <div class="modal-title">Yeni icma yarat</div>
+
+        <input id="communityName"
+               placeholder="İcmanın adı">
+
+        <textarea id="communityDesc"
+                  placeholder="İcma haqqında qısa məlumat"></textarea>
+
+        <div class="modal-buttons">
+            <button class="cancel" onclick="closeCreate()">
+                Ləğv et
+            </button>
+
+            <button class="submit" onclick="createCommunity()">
+                Yarat
+            </button>
+        </div>
+    </div>
+</div>
+
+
+</section>
+
+
+<div id="authBox" class="modal">
+
+    <div class="modal-box">
+
+        <div id="authTitle" class="modal-title">
+            UniMəkan-a giriş
+        </div>
+
+        <div id="authTabs" class="auth-tabs">
+
+            <button
+                id="loginTab"
+                class="auth-tab active"
+                onclick="showLogin()">
+                Giriş
+            </button>
+
+            <button
+                id="registerTab"
+                class="auth-tab"
+                onclick="showRegister()">
+                Qeydiyyat
+            </button>
+
+        </div>
+
+        <div id="authForm">
+
+            <input
+                id="authUsername"
+                placeholder="İstifadəçi adı"
+                autocomplete="username">
+
+            <input
+                id="authPassword"
+                type="password"
+                placeholder="Şifrə"
+                autocomplete="current-password">
+
+            <div
+                id="authError"
+                class="auth-error">
+            </div>
+
+            <div class="modal-buttons">
+
+                <button
+                    class="cancel"
+                    onclick="closeAuth()">
+                    Ləğv et
+                </button>
+
+                <button
+                    id="authSubmit"
+                    class="submit"
+                    onclick="submitAuth()">
+                    Daxil ol
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="userBox" class="user-box" style="display:none">
+
+            <div
+                id="userName"
+                class="user-name">
+            </div>
+
+            <button
+                class="logout"
+                onclick="logout()">
+                🚪 Çıxış
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            💬
+        </div>
+
+        <h3>
+            Söhbət et
+        </h3>
+
+        <p>
+            Öz icmandakı insanlarla
+            real vaxtda danış.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            📚
+        </div>
+
+        <h3>
+            Paylaş
+        </h3>
+
+        <p>
+            Testləri, materialları və
+            faydalı məlumatları paylaş.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            👥
+        </div>
+
+        <h3>
+            İcmanı qur
+        </h3>
+
+        <p>
+            Öz qaydalarınla öz
+            tələbə icmanı yarat.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+<script>
+(function(){
+    let oldVersion=null;
+
+    async function watch(){
+        try{
+            const r=await fetch("/version?t="+Date.now(),{
+                cache:"no-store"
+            });
+
+            const v=await r.text();
+
+            if(oldVersion===null){
+                oldVersion=v;
+            }else if(v!==oldVersion){
+                location.reload();
+            }
+        }catch(e){}
+    }
+
+    setInterval(watch,500);
+    watch();
+})();
+</script>
+
+
+<script>
+function openCreate(){
+    document.getElementById("createBox").style.display="flex";
+}
+
+function closeCreate(){
+    document.getElementById("createBox").style.display="none";
+}
+
+async function createCommunity(){
+
+    const name =
+        document.getElementById("communityName").value.trim();
+
+    const desc =
+        document.getElementById("communityDesc").value.trim();
+
+    if(!name){
+        alert("İcmanın adını yaz!");
+        return;
+    }
+
+    try{
+
+        const response = await fetch("/api/communities", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                name:name,
+                description:desc
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            alert("❌ " + (data.error || "Xəta baş verdi"));
+            return;
+        }
+
+        closeCreate();
+
+        document.getElementById("communityName").value="";
+        document.getElementById("communityDesc").value="";
+
+        await loadCommunities();
+
+        alert("✅ İcma yaradıldı!");
+
+    }catch(error){
+
+        alert("❌ Serverlə əlaqə qurulmadı.");
+
+    }
+}
+
+async function loadCommunities(){
+
+    try{
+
+        const response =
+            await fetch("/api/communities?_=" + Date.now());
+
+        const communities =
+            await response.json();
+
+        const container =
+            document.querySelector(".communities");
+
+        container.innerHTML = "";
+
+        communities.forEach(c => {
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            card.innerHTML = `
+                <div class="card-icon">👥</div>
+
+                <h3>${escapeHtml(c.name)}</h3>
+
+                <div class="members">
+                    ${escapeHtml(c.description || "Tələbə icması")}
+                </div>
+            `;
+
+            card.onclick = function(){
+                window.location.href =
+                    "/community/" + c.id;
+            };
+
+            container.appendChild(card);
+        });
+
+    }catch(error){
+
+        console.log("İcmalar yüklənmədi.");
+
+    }
+}
+
+function escapeHtml(text){
+
+    const div = document.createElement("div");
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+loadCommunities();
+
+<script>
+
+let authMode = "login";
+
+
+function openAuth(){
+
+    document.getElementById("authBox").style.display = "flex";
+
+    checkMe();
+
+}
+
+
+function closeAuth(){
+
+    document.getElementById("authBox").style.display = "none";
+
+}
+
+
+function showLogin(){
+
+    authMode = "login";
+
+    document.getElementById("authTitle").textContent =
+        "UniMəkan-a giriş";
+
+    document.getElementById("loginTab")
+        .classList.add("active");
+
+    document.getElementById("registerTab")
+        .classList.remove("active");
+
+    document.getElementById("authSubmit")
+        .textContent = "Daxil ol";
+
+    document.getElementById("authError")
+        .textContent = "";
+
+}
+
+
+function showRegister(){
+
+    authMode = "register";
+
+    document.getElementById("authTitle").textContent =
+        "Yeni hesab yarat";
+
+    document.getElementById("registerTab")
+        .classList.add("active");
+
+    document.getElementById("loginTab")
+        .classList.remove("active");
+
+    document.getElementById("authSubmit")
+        .textContent = "Qeydiyyatdan keç";
+
+    document.getElementById("authError")
+        .textContent = "";
+
+}
+
+
+async function submitAuth(){
+
+    const username =
+        document.getElementById("authUsername")
+            .value.trim();
+
+    const password =
+        document.getElementById("authPassword")
+            .value;
+
+    const error =
+        document.getElementById("authError");
+
+    if(!username || !password){
+
+        error.textContent =
+            "İstifadəçi adı və şifrəni yaz.";
+
+        return;
+    }
+
+    const endpoint =
+        authMode === "login"
+        ? "/api/login"
+        : "/api/register";
+
+    try{
+
+        const response = await fetch(
+            endpoint,
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    username:username,
+                    password:password
+                })
+            }
+        );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            error.textContent =
+                data.error || "Xəta baş verdi.";
+
+            return;
+        }
+
+        document.getElementById("authUsername")
+            .value = "";
+
+        document.getElementById("authPassword")
+            .value = "";
+
+        await updateProfile();
+
+        closeAuth();
+
+        alert(
+            authMode === "login"
+            ? "✅ Giriş edildi!"
+            : "✅ Hesab yaradıldı!"
+        );
+
+    }catch(e){
+
+        error.textContent =
+            "❌ Serverlə əlaqə qurulmadı.";
+
+    }
+
+}
+
+
+async function checkMe(){
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        if(data.logged_in){
+
+            showUser(data.username);
+
+        }else{
+
+            showAuthForm();
+
+        }
+
+    }catch(e){
+
+        showAuthForm();
+
+    }
+
+}
+
+
+function showUser(username){
+
+    document.getElementById("authTitle")
+        .textContent = "Profil";
+
+    document.getElementById("authTabs")
+        .style.display = "none";
+
+    document.getElementById("authForm")
+        .style.display = "none";
+
+    document.getElementById("userBox")
+        .style.display = "block";
+
+    document.getElementById("userName")
+        .textContent = "👤 " + username;
+
+}
+
+
+function showAuthForm(){
+
+    document.getElementById("authTabs")
+        .style.display = "flex";
+
+    document.getElementById("authForm")
+        .style.display = "block";
+
+    document.getElementById("userBox")
+        .style.display = "none";
+
+}
+
+
+async function updateProfile(){
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        const profile =
+            document.querySelector(".profile-btn");
+
+        if(data.logged_in){
+
+            profile.textContent = "👤";
+
+            profile.title =
+                data.username;
+
+        }else{
+
+            profile.textContent = "👤";
+
+        }
+
+    }catch(e){}
+
+}
+
+
+async function logout(){
+
+    await fetch(
+        "/api/logout",
+        {
+            method:"POST"
+        }
+    );
+
+    closeAuth();
+
+    updateProfile();
+
+    alert("🚪 Çıxış edildi.");
+
+}
+
+
+updateProfile();
+
+</script>
+
+</script>
+</body>
+</html>

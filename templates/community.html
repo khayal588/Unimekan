@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+
+<title>UniMəkan</title>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#080b12;
+    color:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:min(1000px,94%);
+    margin:auto;
+    padding:20px 0 30px;
+}
+
+.top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.user-search-button{
+    margin-left:auto;
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#111620;
+    color:#fff;
+    font-size:19px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.user-search-button:hover{
+    background:#1a2130;
+    transform:translateY(-1px);
+}
+
+.user-search-panel{
+    display:none;
+    margin-top:-8px;
+    margin-bottom:15px;
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:16px;
+    padding:12px;
+}
+
+.user-search-input{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #293141;
+    background:#0b1018;
+    color:#fff;
+    outline:none;
+    font-size:14px;
+}
+
+.user-search-input:focus{
+    border-color:#5969ff;
+}
+
+.user-search-results{
+    margin-top:8px;
+}
+
+.user-search-result{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.user-search-result:hover{
+    background:#171e2a;
+}
+
+.user-search-result-avatar{
+    width:38px;
+    height:38px;
+    min-width:38px;
+    border-radius:50%;
+    background:#202735;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.user-search-result-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.user-search-result-name{
+    font-weight:700;
+    color:#fff;
+    font-size:14px;
+}
+
+.user-search-result-info{
+    color:#8f99aa;
+    font-size:12px;
+    margin-top:2px;
+}
+
+.back{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#111620;
+    color:white;
+    font-size:20px;
+}
+
+.community-head{
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.community-head h1{
+    margin:0 0 7px;
+}
+
+.description{
+    color:#929cad;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:15px;
+}
+
+.channels{
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:20px;
+    padding:12px;
+    height:max-content;
+}
+
+.channels-title{
+    color:#7f899a;
+    font-size:12px;
+    font-weight:bold;
+    padding:8px 10px 12px;
+}
+
+.channel{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#aeb7c5;
+    padding:13px 12px;
+    border-radius:11px;
+    text-align:left;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.channel:hover{
+    background:#171e2a;
+}
+
+.channel.active{
+    background:#f5f7fb;
+    color:#080b12;
+    font-weight:bold;
+}
+
+.chat{
+    height:58vh;
+    min-height:400px;
+    display:flex;
+    flex-direction:column;
+    background:#0d121a;
+    border:1px solid #293141;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.chat-head{
+    padding:16px 18px;
+    border-bottom:1px solid #293141;
+    font-weight:bold;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:18px;
+}
+
+.message{
+    margin-bottom:15px;
+}
+
+.message-name{
+    font-weight:bold;
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.message-text{
+    display:inline-block;
+    max-width:85%;
+    padding:11px 14px;
+    border-radius:13px;
+    background:#161d29;
+    border:1px solid #252f40;
+    word-break:break-word;
+}
+
+.message-time{
+    color:#687386;
+    font-size:11px;
+    margin-left:7px;
+}
+
+.empty{
+    text-align:center;
+    color:#697487;
+    padding-top:80px;
+}
+
+.input-area{
+    display:flex;
+    gap:8px;
+    padding:12px;
+    background:#111620;
+    border-top:1px solid #293141;
+}
+
+.input-area input{
+    min-width:0;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #293141;
+    background:#080b12;
+    color:white;
+    outline:none;
+}
+
+.username{
+    width:120px;
+}
+
+.message-input{
+    flex:1;
+}
+
+.send{
+    width:52px;
+    border:0;
+    border-radius:12px;
+    background:#f5f7fb;
+    color:#080b12;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.status{
+    margin-left:auto;
+    color:#6fdb8a;
+    font-size:13px;
+}
+
+@media(max-width:700px){
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .channels{
+        display:flex;
+        overflow-x:auto;
+        gap:6px;
+    }
+
+    .channels-title{
+        display:none;
+    }
+
+    .channel{
+        white-space:nowrap;
+        width:auto;
+    }
+
+    .chat{
+        height:60vh;
+    }
+
+}
+
+
+.membership-area{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+
+.member-count{
+    color:#8993a5;
+    font-size:14px;
+}
+
+.membership-button{
+    padding:11px 17px;
+    border:1px solid #293141;
+    border-radius:12px;
+    background:#f5f7fb;
+    color:#080b12;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.membership-button:hover{
+    opacity:.9;
+}
+
+.membership-button.joined{
+    background:#202735;
+    color:#fff;
+    border-color:#3a4558;
+}
+
+
+.profile-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+}
+
+.profile-card{
+    position:relative;
+    width:min(360px,100%);
+    max-height:calc(100vh - 32px);
+    overflow-y:auto;
+    background:linear-gradient(
+        180deg,
+        #151b28 0%,
+        #0f141e 100%
+    );
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:24px 20px 20px;
+    text-align:center;
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.55),
+        0 0 0 1px rgba(108,124,255,.04);
+}
+
+.profile-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:34px;
+    height:34px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:50%;
+    background:#202735;
+    color:#fff;
+    font-size:21px;
+    line-height:1;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.profile-close:hover{
+    background:#2a3345;
+    transform:scale(1.05);
+}
+
+.profile-avatar{
+    width:88px;
+    height:88px;
+    margin:4px auto 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#202735;
+    border:3px solid #303b52;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+    font-size:36px;
+    overflow:hidden;
+}
+
+.profile-username{
+    font-size:21px;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.profile-info{
+    color:#b5becd;
+    background:rgba(11,16,24,.75);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:13px;
+    padding:10px 12px;
+    margin-top:7px;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.profile-info:first-letter{
+    font-size:14px;
+}
+
+.profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div id="profileBox" class="profile-modal">
+    <div class="profile-card">
+
+        <button class="profile-close" onclick="closeProfile()">×</button>
+
+        <div
+            id="publicAvatar"
+            class="profile-avatar">
+            👤
+        </div>
+
+        <div id="publicUsername" class="profile-username">
+            İstifadəçi
+        </div>
+
+        <div
+            id="publicBio"
+            class="profile-info">
+            💬 Bio yoxdur
+        </div>
+
+        <div id="publicCreated" class="profile-info">
+            📅 Hesab yaradılır...
+        </div>
+
+        <div id="publicCommunities" class="profile-info">
+            🏫 İcmalar: ...
+        </div>
+
+        <div id="publicStudentInfo"
+             class="profile-info"
+             style="display:none;text-align:left;line-height:1.5;">
+        </div>
+
+        <button
+            id="editProfileButton"
+            class="membership-button"
+            style="display:none;margin-top:15px;width:100%;"
+            onclick="openEditProfile()">
+            ✏️ Profili redaktə et
+        </button>
+
+        <button
+            id="messageProfileButton"
+            class="membership-button"
+            style="display:none;margin-top:10px;width:100%;"
+            onclick="startDirectMessage()">
+            ✉️ Mesaj yaz
+        </button>
+
+    </div>
+</div>
+
+<div id="editProfileBox" class="profile-modal" style="display:none;">
+    <div class="profile-card">
+
+        <button
+            class="profile-close"
+            onclick="closeEditProfile()">
+            ×
+        </button>
+
+        <div class="profile-username">
+            ✏️ Profili redaktə et
+        </div>
+
+        <input
+            id="editAvatar"
+            type="text"
+            placeholder="Avatar şəkil URL-i"
+            maxlength="500"
+            style="width:100%;padding:12px;margin-top:15px;box-sizing:border-box;">
+
+        <textarea
+            id="editBio"
+            placeholder="Bio yaz..."
+            maxlength="160"
+            style="width:100%;height:90px;padding:12px;margin-top:10px;box-sizing:border-box;resize:none;"></textarea>
+
+        <input
+            id="editUniversity"
+            type="text"
+            placeholder="🎓 Universitet"
+            maxlength="150"
+            style="width:100%;padding:12px;margin-top:10px;box-sizing:border-box;">
+
+        <input
+            id="editFaculty"
+            type="text"
+            placeholder="🏛️ Fakültə"
+            maxlength="150"
+            style="width:100%;padding:12px;margin-top:10px;box-sizing:border-box;">
+
+        <input
+            id="editMajor"
+            type="text"
+            placeholder="📚 İxtisas"
+            maxlength="150"
+            style="width:100%;padding:12px;margin-top:10px;box-sizing:border-box;">
+
+        <input
+            id="editCourse"
+            type="text"
+            placeholder="🧑‍🎓 Kurs"
+            maxlength="30"
+            style="width:100%;padding:12px;margin-top:10px;box-sizing:border-box;">
+
+        <input
+            id="editCity"
+            type="text"
+            placeholder="📍 Şəhər"
+            maxlength="100"
+            style="width:100%;padding:12px;margin-top:10px;box-sizing:border-box;">
+
+        <button
+            class="membership-button"
+            onclick="saveProfile()"
+            style="width:100%;margin-top:12px;">
+            💾 Yadda saxla
+        </button>
+
+        <div
+            id="editProfileError"
+            style="margin-top:10px;text-align:center;">
+        </div>
+
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="top">
+
+        <button
+            class="back"
+            onclick="history.back()">
+            ←
+        </button>
+
+        <strong>UniMəkan 🎓</strong>
+
+        <span class="status">
+            ● canlı
+        </span>
+
+        <button
+            class="user-search-button"
+            onclick="toggleUserSearch()"
+            title="İstifadəçi axtar">
+            🔍
+        </button>
+
+    </div>
+
+    <div
+        id="userSearchPanel"
+        class="user-search-panel">
+
+        <input
+            id="userSearchInput"
+            class="user-search-input"
+            type="text"
+            placeholder="🔍 İstifadəçi adı axtar..."
+            autocomplete="off"
+            oninput="searchUsers(this.value)">
+
+        <div
+            id="userSearchResults"
+            class="user-search-results">
+        </div>
+
+    </div>
+
+
+    <div class="community-head">
+
+        <h1 id="communityName">
+            İcma...
+        </h1>
+
+        <div
+            class="description"
+            id="communityDescription">
+            ...
+        </div>
+
+        <div class="membership-area">
+
+            <span id="memberCount" class="member-count">
+                👥 ...
+            </span>
+
+            <button
+                id="membershipButton"
+                class="membership-button"
+                onclick="toggleMembership()">
+                İcmaya qoşul
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="layout">
+
+        <aside class="channels">
+
+            <div class="channels-title">
+                KANALLAR
+            </div>
+
+            <div id="channelList"></div>
+
+        </aside>
+
+
+        <main class="chat">
+
+            <div
+                class="chat-head"
+                id="channelTitle">
+                💬 Söhbət
+            </div>
+
+
+            <div
+                class="messages"
+                id="messages">
+
+                <div
+                    class="empty"
+                    id="empty">
+                    Kanal seçilir...
+                </div>
+
+            </div>
+
+
+            <div class="input-area">
+
+                <input
+                    class="username"
+                    id="username"
+                    placeholder="İstifadəçi"
+                    maxlength="30"
+                    readonly>
+
+                <input
+                    class="message-input"
+                    id="message"
+                    placeholder="Mesaj yaz..."
+                    maxlength="1000">
+
+                <button
+                    class="send"
+                    onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const communityId =
+    "{{ community_id }}";
+
+const socket = io();
+
+let currentChannel = null;
+
+
+async function loadCurrentUser(){
+
+    const input =
+        document.getElementById("username");
+
+    try{
+
+        const response =
+            await fetch("/api/me", {
+                cache: "no-store"
+            });
+
+        const data =
+            await response.json();
+
+        if(data.logged_in){
+
+            input.value =
+                data.username;
+
+            input.placeholder =
+                data.username;
+
+        }else{
+
+            input.value = "";
+
+            input.placeholder =
+                "Giriş tələb olunur";
+
+        }
+
+    }catch(error){
+
+        console.log(
+            "İstifadəçi məlumatı yüklənmədi."
+        );
+
+    }
+}
+
+
+function toggleUserSearch(){
+
+    const panel =
+        document.getElementById("userSearchPanel");
+
+    const input =
+        document.getElementById("userSearchInput");
+
+    if(!panel){
+        return;
+    }
+
+    const opening =
+        panel.style.display !== "block";
+
+    panel.style.display =
+        opening ? "block" : "none";
+
+    if(opening && input){
+        input.focus();
+    }
+}
+
+
+let userSearchTimer = null;
+
+async function searchUsers(value){
+
+    const results =
+        document.getElementById("userSearchResults");
+
+    if(!results){
+        return;
+    }
+
+    value = String(value || "").trim();
+
+    clearTimeout(userSearchTimer);
+
+    if(!value){
+        results.innerHTML = "";
+        return;
+    }
+
+    results.innerHTML =
+        '<div style="padding:10px;color:#8f99aa;font-size:13px;">🔍 Axtarılır...</div>';
+
+    userSearchTimer = setTimeout(async function(){
+
+        try{
+
+            const response = await fetch(
+                "/api/users/" + encodeURIComponent(value),
+                {
+                    method:"GET",
+                    cache:"no-store",
+                    headers:{
+                        "Accept":"application/json"
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            console.log("USER SEARCH:", response.status, data);
+
+            if(!response.ok){
+
+                results.innerHTML =
+                    '<div style="padding:10px;color:#8f99aa;font-size:13px;">👤 İstifadəçi tapılmadı</div>';
+
+                return;
+            }
+
+            const result =
+                document.createElement("div");
+
+            result.className =
+                "user-search-result";
+
+            const avatar =
+                document.createElement("div");
+
+            avatar.className =
+                "user-search-result-avatar";
+
+            if(data.avatar){
+
+                const img =
+                    document.createElement("img");
+
+                img.src = data.avatar;
+
+                img.alt = "Avatar";
+
+                img.onerror = function(){
+                    avatar.innerHTML = "👤";
+                };
+
+                avatar.appendChild(img);
+
+            }else{
+
+                avatar.textContent = "👤";
+
+            }
+
+            const info =
+                document.createElement("div");
+
+            const name =
+                document.createElement("div");
+
+            name.className =
+                "user-search-result-name";
+
+            name.textContent =
+                data.username || "İstifadəçi";
+
+            const details =
+                document.createElement("div");
+
+            details.className =
+                "user-search-result-info";
+
+            const parts = [];
+
+            if(data.university){
+                parts.push(data.university);
+            }
+
+            if(data.faculty){
+                parts.push(data.faculty);
+            }
+
+            if(data.major){
+                parts.push(data.major);
+            }
+
+            if(data.city){
+                parts.push(data.city);
+            }
+
+            details.textContent =
+                parts.length
+                ? parts.join(" • ")
+                : "Profilə bax";
+
+            info.appendChild(name);
+            info.appendChild(details);
+
+            result.appendChild(avatar);
+            result.appendChild(info);
+
+            result.onclick = function(){
+
+                const panel =
+                    document.getElementById("userSearchPanel");
+
+                const input =
+                    document.getElementById("userSearchInput");
+
+                if(panel){
+                    panel.style.display = "none";
+                }
+
+                if(input){
+                    input.value = "";
+                }
+
+                results.innerHTML = "";
+
+                openProfile(data.id);
+            };
+
+            results.innerHTML = "";
+
+            results.appendChild(result);
+
+        }catch(error){
+
+            console.error(
+                "USER SEARCH ERROR:",
+                error
+            );
+
+            results.innerHTML =
+                '<div style="padding:10px;color:#ff7d7d;font-size:13px;">❌ Axtarış zamanı xəta baş verdi</div>';
+        }
+
+    }, 300);
+}
+
+function escapeHtml(value){
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+async function openProfile(userId){
+
+    const box =
+        document.getElementById("profileBox");
+
+    const usernameEl =
+        document.getElementById("publicUsername");
+
+    const createdEl =
+        document.getElementById("publicCreated");
+
+    const communitiesEl =
+        document.getElementById("publicCommunities");
+
+    const avatarEl =
+        document.getElementById("publicAvatar");
+
+    const bioEl =
+        document.getElementById("publicBio");
+
+    box.style.display = "flex";
+
+    avatarEl.textContent = "👤";
+    bioEl.textContent = "💬 Yüklənir...";
+
+    usernameEl.textContent = "👤 Yüklənir...";
+    createdEl.textContent = "📅 Yüklənir...";
+    communitiesEl.textContent = "🏫 Yüklənir...";
+
+    try{
+
+        const response = await fetch(
+            "/api/users/id/" + userId,
+            {
+                cache: "no-store"
+            }
+        );
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(
+                data.error || "Profil tapılmadı."
+            );
+        }
+
+        window.currentPublicProfile = data;
+
+        const editButton =
+            document.getElementById("editProfileButton");
+
+        const messageButton =
+            document.getElementById("messageProfileButton");
+
+        const meResponse =
+            await fetch("/api/me", {
+                cache: "no-store"
+            });
+
+        const meData =
+            await meResponse.json();
+
+        if(
+            meData.logged_in &&
+            Number(meData.id) === Number(data.id)
+        ){
+            editButton.style.display = "block";
+            messageButton.style.display = "none";
+        }else if(meData.logged_in){
+            editButton.style.display = "none";
+            messageButton.style.display = "block";
+            messageButton.dataset.userId = data.id;
+        }else{
+            editButton.style.display = "none";
+            messageButton.style.display = "none";
+        }
+
+        usernameEl.textContent =
+            "👤 " + data.username;
+
+        bioEl.textContent =
+            data.bio
+                ? "💬 " + data.bio
+                : "💬 Bio yoxdur";
+
+        if(data.avatar){
+            avatarEl.innerHTML =
+                '<img src="' +
+                escapeHtml(data.avatar) +
+                '" alt="Avatar">';
+
+            document.getElementById("editAvatar").value =
+                data.avatar;
+        }else{
+            avatarEl.textContent = "👤";
+
+            document.getElementById("editAvatar").value =
+                "";
+        }
+
+        createdEl.textContent =
+            "📅 Hesab: " + data.created_at;
+
+        communitiesEl.textContent =
+            "🏫 İcmalar: " +
+            data.community_count;
+
+        const studentInfo =
+            document.getElementById("publicStudentInfo");
+
+        if(studentInfo){
+
+            const items = [];
+
+            if(data.university){
+                items.push(
+                    "🎓 " + escapeHtml(data.university)
+                );
+            }
+
+            if(data.faculty){
+                items.push(
+                    "🏛️ " + escapeHtml(data.faculty)
+                );
+            }
+
+            if(data.major){
+                items.push(
+                    "📚 " + escapeHtml(data.major)
+                );
+            }
+
+            if(data.course){
+                items.push(
+                    "🧑‍🎓 " +
+                    escapeHtml(data.course) +
+                    " kurs"
+                );
+            }
+
+            if(data.city){
+                items.push(
+                    "📍 " + escapeHtml(data.city)
+                );
+            }
+
+            studentInfo.innerHTML =
+                items.join("<br>");
+
+            studentInfo.style.display =
+                items.length ? "block" : "none";
+        }
+
+    }catch(error){
+
+        console.error("PROFILE ERROR:", error);
+
+        document.getElementById(
+            "editProfileButton"
+        ).style.display = "none";
+
+        avatarEl.textContent = "❌";
+
+        usernameEl.textContent =
+            "❌ " + (error.message || "Profil tapılmadı");
+
+        bioEl.textContent = "";
+        createdEl.textContent = "";
+        communitiesEl.textContent = "";
+
+    }
+}
+
+
+function openEditProfile(){
+
+    const editBox =
+        document.getElementById("editProfileBox");
+
+    const data =
+        window.currentPublicProfile || {};
+
+    document.getElementById("editBio").value =
+        data.bio || "";
+
+    document.getElementById("editAvatar").value =
+        data.avatar || "";
+
+    document.getElementById("editUniversity").value =
+        data.university || "";
+
+    document.getElementById("editFaculty").value =
+        data.faculty || "";
+
+    document.getElementById("editMajor").value =
+        data.major || "";
+
+    document.getElementById("editCourse").value =
+        data.course || "";
+
+    document.getElementById("editCity").value =
+        data.city || "";
+
+    document.getElementById("editProfileError")
+        .textContent = "";
+
+    editBox.style.display = "flex";
+}
+
+function closeEditProfile(){
+
+    document.getElementById(
+        "editProfileBox"
+    ).style.display = "none";
+
+}
+
+
+async function saveProfile(){
+
+    const bio =
+        document.getElementById("editBio")
+            .value.trim();
+
+    const avatar =
+        document.getElementById("editAvatar")
+            .value.trim();
+
+    const university =
+        document.getElementById("editUniversity")
+            .value.trim();
+
+    const faculty =
+        document.getElementById("editFaculty")
+            .value.trim();
+
+    const major =
+        document.getElementById("editMajor")
+            .value.trim();
+
+    const course =
+        document.getElementById("editCourse")
+            .value.trim();
+
+    const city =
+        document.getElementById("editCity")
+            .value.trim();
+
+    const error =
+        document.getElementById("editProfileError");
+
+    error.textContent = "";
+    error.style.color = "#ff7d7d";
+
+    try{
+
+        const body = new URLSearchParams();
+
+        body.append("bio", bio);
+        body.append("university", university);
+        body.append("faculty", faculty);
+        body.append("major", major);
+        body.append("course", course);
+        body.append("city", city);
+
+        /*
+         * Avatar backend-də fayl kimi qəbul edilir.
+         * URL sahəsi ayrıca hələlik saxlanılır.
+         */
+        if(avatar){
+            body.append("avatar_url", avatar);
+        }
+
+        const response = await fetch(
+            "/api/profile/edit",
+            {
+                method:"POST",
+                body:body
+            }
+        );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            error.textContent =
+                "❌ " +
+                (data.error || "Xəta baş verdi.");
+
+            return;
+        }
+
+        error.style.color = "#7dffad";
+
+        error.textContent =
+            "✅ Profil yadda saxlanıldı.";
+
+        window.currentPublicProfile = {
+            ...(window.currentPublicProfile || {}),
+            bio: bio,
+            avatar: data.avatar || avatar,
+            university: university,
+            faculty: faculty,
+            major: major,
+            course: course,
+            city: city
+        };
+
+        closeEditProfile();
+
+        const me =
+            await fetch(
+                "/api/me",
+                {
+                    cache:"no-store"
+                }
+            );
+
+        const meData =
+            await me.json();
+
+        if(meData.logged_in){
+            await openProfile(meData.id);
+        }
+
+    }catch(error){
+
+        error.style.color = "#ff7d7d";
+
+        error.textContent =
+            "❌ Serverlə əlaqə qurulmadı.";
+
+        console.error(error);
+    }
+}
+
+async function startDirectMessage(){
+
+    const button =
+        document.getElementById(
+            "messageProfileButton"
+        );
+
+    const userId =
+        button.dataset.userId;
+
+    if(!userId){
+        alert("❌ İstifadəçi tapılmadı.");
+        return;
+    }
+
+    try{
+
+        button.disabled = true;
+        button.textContent = "⏳ Açılır...";
+
+        const response =
+            await fetch(
+                "/api/dm/start/" + userId,
+                {
+                    method:"POST"
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                data.error || "DM açıla bilmədi."
+            );
+
+        }
+
+        window.location.href =
+            "/dm/" + data.conversation_id;
+
+    }catch(error){
+
+        alert(
+            "❌ " +
+            (error.message ||
+            "Serverlə əlaqə qurulmadı.")
+        );
+
+        button.disabled = false;
+        button.textContent = "✉️ Mesaj yaz";
+
+    }
+
+}
+
+
+function closeProfile(){
+
+    document.getElementById(
+        "profileBox"
+    ).style.display = "none";
+
+}
+
+
+async function openProfileFromUrl(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const profileId =
+        params.get("profile");
+
+    if(!profileId){
+        return;
+    }
+
+    const userId =
+        Number(profileId);
+
+    if(!Number.isInteger(userId) || userId <= 0){
+        return;
+    }
+
+    await openProfile(userId);
+}
+
+
+async function loadCommunity(){
+
+    const response =
+        await fetch(
+            "/api/communities/" +
+            communityId
+        );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "communityName"
+    ).textContent = data.name;
+
+    document.getElementById(
+        "communityDescription"
+    ).textContent =
+        data.description ||
+        "Tələbə icması";
+
+    document.title =
+        "UniMəkan • " + data.name;
+}
+
+
+
+async function loadMembership(){
+
+    const button =
+        document.getElementById("membershipButton");
+
+    const count =
+        document.getElementById("memberCount");
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/communities/" +
+                communityId +
+                "/membership"
+            );
+
+        const data =
+            await response.json();
+
+        if(!data.logged_in){
+
+            button.textContent =
+                "🔐 İcmaya qoşul";
+
+            button.classList.remove("joined");
+
+        }else if(data.member){
+
+            button.textContent =
+                "✅ Üzvsən • Çıx";
+
+            button.classList.add("joined");
+
+        }else{
+
+            button.textContent =
+                "＋ İcmaya qoşul";
+
+            button.classList.remove("joined");
+
+        }
+
+        await loadMemberCount();
+
+    }catch(error){
+
+        console.log(
+            "Üzvlük məlumatı yüklənmədi."
+        );
+
+    }
+}
+
+
+async function loadMemberCount(){
+
+    const count =
+        document.getElementById("memberCount");
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/communities/" +
+                communityId
+            );
+
+        const data =
+            await response.json();
+
+        if(data.member_count !== undefined){
+
+            count.textContent =
+                "👥 " +
+                data.member_count +
+                " üzv";
+
+        }
+
+    }catch(error){}
+
+}
+
+
+async function toggleMembership(){
+
+    const button =
+        document.getElementById("membershipButton");
+
+    button.disabled = true;
+
+    try{
+
+        const response = await fetch(
+            "/api/communities/" +
+            communityId +
+            "/membership",
+            {
+                cache: "no-store"
+            }
+        );
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(
+                data.error || "Üzvlük məlumatı alınmadı."
+            );
+        }
+
+        if(!data.logged_in){
+
+            alert(
+                "🔐 İcmaya qoşulmaq üçün əvvəlcə giriş et."
+            );
+
+            return;
+        }
+
+        const endpoint =
+            data.member
+            ? "/api/communities/" +
+              communityId +
+              "/leave"
+            : "/api/communities/" +
+              communityId +
+              "/join";
+
+        const result = await fetch(
+            endpoint,
+            {
+                method: "POST"
+            }
+        );
+
+        const resultData =
+            await result.json();
+
+        if(!result.ok){
+
+            alert(
+                "❌ " +
+                (resultData.error ||
+                "Xəta baş verdi.")
+            );
+
+            return;
+        }
+
+        await loadMembership();
+
+        if(data.member){
+
+            alert("👋 İcmadan çıxdın.");
+
+        }else{
+
+            alert("✅ İcmaya qoşuldun!");
+
+        }
+
+    }catch(error){
+
+        console.error(
+            "Üzvlük xətası:",
+            error
+        );
+
+        alert(
+            "❌ " +
+            (error.message ||
+            "Serverlə əlaqə qurulmadı.")
+        );
+
+    }finally{
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+async function loadChannels(){
+
+    try{
+
+        const response = await fetch(
+            "/api/communities/" +
+            communityId +
+            "/channels"
+        );
+
+        if(!response.ok){
+            throw new Error("Kanallar yüklənmədi");
+        }
+
+        const channels = await response.json();
+
+        const list =
+            document.getElementById("channelList");
+
+        list.innerHTML = "";
+
+        if(!channels.length){
+
+            showEmpty("📭 Bu icmada kanal yoxdur.");
+
+            return;
+        }
+
+        channels.forEach((channel, index) => {
+
+            const button =
+                document.createElement("button");
+
+            button.className = "channel";
+
+            button.textContent =
+                channel.icon + " " + channel.name;
+
+            button.onclick = function(){
+
+                selectChannel(
+                    channel,
+                    button
+                );
+
+            };
+
+            list.appendChild(button);
+
+            if(index === 0){
+
+                selectChannel(
+                    channel,
+                    button
+                );
+
+            }
+
+        });
+
+    }catch(error){
+
+        console.error(
+            "Kanallar yüklənmədi:",
+            error
+        );
+
+        showEmpty(
+            "❌ Kanallar yüklənmədi."
+        );
+
+    }
+}
+
+
+async function selectChannel(
+    channel,
+    button
+){
+
+    if(currentChannel){
+
+        socket.emit(
+            "leave_channel",
+            {
+                channel_id:
+                    currentChannel.id
+            }
+        );
+
+    }
+
+    document
+        .querySelectorAll(".channel")
+        .forEach(x =>
+            x.classList.remove("active")
+        );
+
+    button.classList.add("active");
+
+    currentChannel = channel;
+
+    document.getElementById(
+        "channelTitle"
+    ).textContent =
+        channel.icon +
+        " " +
+        channel.name;
+
+    const messages =
+        document.getElementById(
+            "messages"
+        );
+
+    messages.innerHTML = "";
+
+    socket.emit(
+        "join_channel",
+        {
+            channel_id:
+                channel.id
+        }
+    );
+
+    await loadMessages(channel.id);
+}
+
+
+async function loadMessages(channelId){
+
+    const response =
+        await fetch(
+            "/api/channels/" +
+            channelId +
+            "/messages"
+        );
+
+    const data =
+        await response.json();
+
+    if(data.length === 0){
+
+        showEmpty(
+            "💬 Bu kanalda hələ mesaj yoxdur."
+        );
+
+        return;
+    }
+
+    data.forEach(addMessage);
+}
+
+
+function showEmpty(text){
+
+    const messages =
+        document.getElementById(
+            "messages"
+        );
+
+    messages.innerHTML = "";
+
+    const empty =
+        document.createElement("div");
+
+    empty.className = "empty";
+    empty.id = "empty";
+
+    empty.textContent = text;
+
+    messages.appendChild(empty);
+}
+
+
+function addMessage(data){
+
+    const container =
+        document.getElementById(
+            "messages"
+        );
+
+    const empty =
+        document.getElementById("empty");
+
+    if(empty){
+        empty.remove();
+    }
+
+    const item =
+        document.createElement("div");
+
+    item.className = "message";
+
+    const name =
+        document.createElement("div");
+
+    name.className =
+        "message-name";
+
+    name.textContent =
+        data.username;
+
+    name.style.cursor = "pointer";
+    name.title = "Profilə bax";
+
+    name.onclick = function(){
+        openProfile(data.user_id);
+    };
+
+    const bubble =
+        document.createElement("span");
+
+    bubble.className =
+        "message-text";
+
+    bubble.textContent =
+        data.message;
+
+    const time =
+        document.createElement("span");
+
+    time.className =
+        "message-time";
+
+    time.textContent =
+        data.created_at || "";
+
+    item.appendChild(name);
+    item.appendChild(bubble);
+    item.appendChild(time);
+
+    container.appendChild(item);
+
+    container.scrollTop =
+        container.scrollHeight;
+}
+
+
+async function sendMessage(){
+
+    if(!currentChannel){
+        return;
+    }
+
+    const input =
+        document.getElementById(
+            "message"
+        );
+
+    const message =
+        input.value.trim();
+
+    if(!message){
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const user =
+            await response.json();
+
+        if(!user.logged_in){
+
+            alert("🔐 Mesaj yazmaq üçün əvvəlcə giriş et.");
+
+            return;
+        }
+
+        socket.emit(
+            "send_message",
+            {
+                community_id:
+                    communityId,
+
+                channel_id:
+                    currentChannel.id,
+
+                message:
+                    message
+            }
+        );
+
+        input.value = "";
+
+        input.focus();
+
+    }catch(error){
+
+        alert("❌ İstifadəçi yoxlanılmadı.");
+
+    }
+}
+
+
+socket.on(
+    "message_error",
+    function(data){
+
+        alert(
+            "🔐 " +
+            (data.error ||
+             "Mesaj göndərilə bilmədi.")
+        );
+
+    }
+);
+
+
+socket.on(
+    "new_message",
+    function(data){
+
+        if(
+            currentChannel &&
+            Number(data.channel_id) ===
+            Number(currentChannel.id)
+        ){
+
+            addMessage(data);
+
+        }
+
+    }
+);
+
+
+document
+    .getElementById("message")
+    .addEventListener(
+        "keydown",
+        function(event){
+
+            if(event.key === "Enter"){
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        }
+    );
+
+
+loadCommunity();
+loadChannels();
+loadMembership();
+loadCurrentUser();
+
+const profileId =
+    new URLSearchParams(
+        window.location.search
+    ).get("profile");
+
+if(profileId){
+    setTimeout(
+        function(){
+            openProfile(profileId);
+        },
+        150
+    );
+}
+
+
+
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>UniMəkan • Mesaj</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#080b12;
+    color:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+
+/* =========================
+   APP
+   ========================= */
+
+.dm-app{
+    width:100%;
+    height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+
+    background:#080b12;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.dm-header{
+    height:72px;
+    min-height:72px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:0 14px;
+
+    background:rgba(13,17,25,.96);
+    border-bottom:1px solid #202532;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+}
+
+.back-button{
+    width:42px;
+    height:42px;
+
+    border:1px solid #293141;
+    border-radius:13px;
+
+    background:#151b26;
+    color:#fff;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.18s;
+}
+
+.back-button:hover{
+    background:#202735;
+    transform:translateX(-2px);
+}
+
+.chat-avatar{
+    width:44px;
+    height:44px;
+    min-width:44px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#202735;
+
+    border:1px solid #30394b;
+
+    font-size:20px;
+}
+
+.chat-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.chat-user{
+    min-width:0;
+    flex:1;
+}
+
+.chat-username{
+    font-size:16px;
+    font-weight:800;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.chat-status{
+    margin-top:3px;
+
+    color:#6f7b8f;
+
+    font-size:12px;
+
+    white-space:nowrap;
+}
+
+.chat-status.online{
+    color:#71df9a;
+}
+
+.header-action{
+    width:40px;
+    height:40px;
+
+    border:0;
+    border-radius:50%;
+
+    background:transparent;
+    color:#aeb7c6;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+.header-action:hover{
+    background:#171e2a;
+}
+
+
+/* =========================
+   MESSAGES
+   ========================= */
+
+.messages{
+    flex:1;
+
+    min-height:0;
+
+    overflow-y:auto;
+
+    padding:22px 18px 16px;
+
+    scroll-behavior:smooth;
+
+    scrollbar-width:thin;
+    scrollbar-color:#30394a transparent;
+}
+
+.messages::-webkit-scrollbar{
+    width:6px;
+}
+
+.messages::-webkit-scrollbar-thumb{
+    background:#30394a;
+    border-radius:20px;
+}
+
+
+/* EMPTY */
+
+.empty{
+    height:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#778296;
+
+    font-size:14px;
+}
+
+
+/* MESSAGE */
+
+.message{
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:8px;
+
+    margin-bottom:14px;
+
+    animation:messageIn .18s ease;
+}
+
+@keyframes messageIn{
+
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.message.mine{
+    justify-content:flex-end;
+}
+
+
+/* AVATAR */
+
+.message-avatar{
+    width:34px;
+    height:34px;
+    min-width:34px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#202735;
+
+    border:1px solid #30394b;
+
+    font-size:16px;
+}
+
+.message-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* BUBBLE */
+
+.bubble{
+    max-width:min(620px,76vw);
+
+    padding:10px 13px 8px;
+
+    border-radius:18px 18px 18px 5px;
+
+    background:#151b25;
+
+    border:1px solid #252e3d;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+}
+
+.mine .bubble{
+    border-radius:18px 18px 5px 18px;
+
+    background:#273650;
+
+    border-color:#344766;
+}
+
+
+/* SENDER */
+
+.sender-name{
+    margin-bottom:5px;
+
+    color:#7d8cff;
+
+    font-size:11px;
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+
+/* REPLY */
+
+.reply-preview{
+    margin-bottom:7px;
+
+    padding:7px 9px;
+
+    border-left:3px solid #7180ff;
+
+    border-radius:7px;
+
+    background:rgba(113,128,255,.09);
+
+    color:#aeb7c8;
+
+    font-size:12px;
+
+    cursor:pointer;
+}
+
+.reply-preview-name{
+    color:#8490ff;
+
+    font-weight:800;
+
+    margin-bottom:3px;
+}
+
+.reply-preview-text{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+
+/* TEXT */
+
+.message-text{
+    line-height:1.45;
+
+    word-break:break-word;
+
+    font-size:15px;
+}
+
+
+/* TIME */
+
+.message-meta{
+    display:flex;
+
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:4px;
+
+    margin-top:5px;
+}
+
+.message-time{
+    color:#7d889a;
+
+    font-size:10px;
+}
+
+.read-status{
+    color:#8c98aa;
+
+    font-size:11px;
+}
+
+
+/* =========================
+   REPLY BAR
+   ========================= */
+
+.reply-bar{
+    display:none;
+
+    position:relative;
+
+    margin:0 14px 8px;
+
+    padding:9px 42px 9px 12px;
+
+    border-left:3px solid #7180ff;
+
+    border-radius:10px;
+
+    background:#141a24;
+
+    border-top:1px solid #252e3d;
+    border-right:1px solid #252e3d;
+    border-bottom:1px solid #252e3d;
+}
+
+.reply-title{
+    color:#7e8bff;
+
+    font-size:11px;
+    font-weight:800;
+
+    margin-bottom:3px;
+}
+
+.reply-text{
+    color:#aeb7c8;
+
+    font-size:12px;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.reply-close{
+    position:absolute;
+
+    right:8px;
+    top:8px;
+
+    width:28px;
+    height:28px;
+
+    border:0;
+    border-radius:50%;
+
+    background:transparent;
+    color:#8993a5;
+
+    font-size:19px;
+
+    cursor:pointer;
+}
+
+.reply-close:hover{
+    background:#202735;
+    color:#fff;
+}
+
+
+/* =========================
+   INPUT
+   ========================= */
+
+.input-area{
+    min-height:74px;
+
+    display:flex;
+    align-items:flex-end;
+
+    gap:8px;
+
+    padding:10px 14px;
+
+    padding-bottom:
+        max(10px,env(safe-area-inset-bottom));
+
+    background:rgba(13,17,25,.98);
+
+    border-top:1px solid #202735;
+
+    z-index:10;
+}
+
+.input-icon{
+    width:43px;
+    height:43px;
+    min-width:43px;
+
+    border:1px solid #293141;
+    border-radius:50%;
+
+    background:#151b25;
+
+    color:#9da8ba;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.input-icon:hover{
+    background:#202735;
+}
+
+.message-input-wrap{
+    flex:1;
+
+    min-width:0;
+
+    display:flex;
+    align-items:center;
+
+    border:1px solid #293141;
+
+    border-radius:17px;
+
+    background:#151a24;
+
+    transition:.18s;
+}
+
+.message-input-wrap:focus-within{
+    border-color:#53627a;
+    background:#171d28;
+}
+
+.message-input{
+    width:100%;
+
+    min-width:0;
+
+    border:0;
+    outline:0;
+
+    background:transparent;
+
+    color:#fff;
+
+    padding:12px 14px;
+
+    font-size:15px;
+
+    resize:none;
+
+    font-family:inherit;
+}
+
+.message-input::placeholder{
+    color:#707c8f;
+}
+
+.send{
+    width:45px;
+    height:45px;
+    min-width:45px;
+
+    border:0;
+    border-radius:50%;
+
+    background:#f5f7fb;
+    color:#080b12;
+
+    font-size:18px;
+    font-weight:800;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.18s;
+}
+
+.send:hover{
+    transform:scale(1.04);
+}
+
+.send:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    transform:none;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media(max-width:650px){
+
+    .dm-header{
+        height:64px;
+        min-height:64px;
+
+        padding:0 10px;
+    }
+
+    .back-button{
+        width:40px;
+        height:40px;
+    }
+
+    .chat-avatar{
+        width:40px;
+        height:40px;
+        min-width:40px;
+    }
+
+    .chat-username{
+        font-size:15px;
+    }
+
+    .messages{
+        padding:16px 10px 12px;
+    }
+
+    .bubble{
+        max-width:82vw;
+    }
+
+    .message-text{
+        font-size:14px;
+    }
+
+    .input-area{
+        min-height:66px;
+        padding:8px 9px;
+    }
+
+    .input-icon{
+        width:40px;
+        height:40px;
+        min-width:40px;
+    }
+
+    .send{
+        width:42px;
+        height:42px;
+        min-width:42px;
+    }
+
+    .message-input{
+        padding:10px 12px;
+        font-size:14px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL
+   ========================= */
+
+@media(max-width:380px){
+
+    .header-action{
+        display:none;
+    }
+
+    .bubble{
+        max-width:85vw;
+    }
+
+    .message-avatar{
+        width:30px;
+        height:30px;
+        min-width:30px;
+    }
+
+}
+
+</style>
+
+
+<style>
+/* ===== DM HEADER AVATAR FIX ===== */
+
+.chat-avatar-wrap{
+    position:relative;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    flex-shrink:0;
+}
+
+.chat-avatar-wrap .chat-avatar{
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    max-width:44px !important;
+    max-height:44px !important;
+
+    border-radius:50% !important;
+    overflow:hidden !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    background:#202735;
+    border:1px solid #30394b;
+    font-size:20px;
+}
+
+.chat-avatar-wrap .chat-avatar img{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:100% !important;
+    min-height:100% !important;
+
+    object-fit:cover !important;
+    border-radius:50% !important;
+}
+
+.online-dot{
+    position:absolute !important;
+    right:-1px !important;
+    bottom:0 !important;
+
+    width:12px !important;
+    height:12px !important;
+
+    border-radius:50% !important;
+
+    background:#32d583 !important;
+    border:2px solid #0d1119 !important;
+
+    z-index:20 !important;
+    display:block !important;
+}
+
+@media(max-width:600px){
+
+    .chat-avatar-wrap{
+        width:40px;
+        height:40px;
+        min-width:40px;
+    }
+
+    .chat-avatar-wrap .chat-avatar{
+        width:40px !important;
+        height:40px !important;
+        min-width:40px !important;
+        max-width:40px !important;
+        max-height:40px !important;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="dm-app">
+
+
+    <!-- HEADER -->
+
+    <header class="dm-header">
+
+    <button
+        type="button"
+        class="back-button"
+        onclick="history.back()"
+        title="Geri">
+        ←
+    </button>
+
+    <div class="chat-avatar-wrap">
+
+        <div
+            id="avatar"
+            class="chat-avatar">
+            👤
+        </div>
+
+        <span
+            id="onlineDot"
+            class="online-dot">
+        </span>
+
+    </div>
+
+    <div class="chat-user">
+
+        <div
+            id="username"
+            class="chat-username">
+            Söhbət
+        </div>
+
+        <div
+            id="chatStatus"
+            class="chat-status">
+            <span class="status-dot"></span>
+            <span>Onlayn</span>
+        </div>
+
+    </div>
+
+    <div class="header-actions">
+
+        <button
+            type="button"
+            class="header-action"
+            title="Axtar"
+            onclick="focusMessageSearch()">
+            🔍
+        </button>
+
+        <button
+            type="button"
+            class="header-action"
+            title="Profil"
+            onclick="openCurrentProfile()">
+            ⋮
+        </button>
+
+    </div>
+
+</header>
+
+
+    <!-- MESSAGES -->
+
+    <main
+        id="messages"
+        class="messages">
+
+        <div class="empty">
+            💬 Mesajlar yüklənir...
+        </div>
+
+    </main>
+
+
+    <!-- REPLY -->
+
+    <div
+        id="replyBox"
+        class="reply-bar">
+
+        <div class="reply-title">
+            ↩️ Cavab verilir
+        </div>
+
+        <div
+            id="replyText"
+            class="reply-text">
+        </div>
+
+        <button
+            type="button"
+            class="reply-close"
+            onclick="cancelReply()">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- INPUT -->
+
+    <div class="input-area">
+
+    <input
+    id="imageInput"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    style="display:none"
+    onchange="handleImageSelect(event)">
+
+<button
+    type="button"
+    class="input-icon"
+    title="Şəkil göndər"
+    onclick="document.getElementById('imageInput').click()">
+    📷
+</button>
+
+
+
+        <button
+            id="voiceButton"
+            type="button"
+            class="input-icon"
+            title="Səsli mesaj"
+            onclick="toggleVoiceRecording()">
+            🎙️
+        </button>
+
+
+        <button
+            type="button"
+            class="input-icon"
+            title="Əlavə et"
+            onclick="alert('📎 Fayl göndərmə növbəti mərhələdə əlavə olunacaq.')">
+            ＋
+        </button>
+
+
+        <div class="message-input-wrap">
+
+            <input
+                id="messageInput"
+                class="message-input"
+                maxlength="1000"
+                placeholder="Mesaj yaz..."
+                autocomplete="off">
+
+        </div>
+
+
+        <button
+            id="sendButton"
+            class="send"
+            onclick="sendMessage()"
+            title="Göndər">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script>
+
+const conversationId =
+    "{{ conversation_id }}";
+
+let currentUserId = null;
+
+let currentOtherUserId = null;
+
+let replyingToId = null;
+
+let replyingToText = "";
+
+
+const socket = io();
+
+
+/* =========================
+   SOCKET
+   ========================= */
+
+socket.on(
+    "connect",
+    function(){
+
+        socket.emit(
+            "join_dm",
+            {
+                conversation_id:
+                    conversationId
+            }
+        );
+
+        console.log(
+            "✅ DM Socket qoşuldu"
+        );
+
+    }
+);
+
+
+/* =========================
+   READ STATUS
+   ========================= */
+
+socket.on(
+    "dm_messages_read",
+    function(data){
+
+        if(
+            Number(data.conversation_id) !==
+            Number(conversationId)
+        ){
+            return;
+        }
+
+        document
+            .querySelectorAll(
+                "[data-sender-id]"
+            )
+            .forEach(
+                function(item){
+
+                    if(
+                        Number(
+                            item.dataset.senderId
+                        ) !==
+                        Number(currentUserId)
+                    ){
+                        return;
+                    }
+
+                    const status =
+                        item.querySelector(
+                            ".read-status"
+                        );
+
+                    if(status){
+                        status.textContent =
+                            "✓✓";
+                    }
+
+                }
+            );
+
+    }
+);
+
+
+/* =========================
+   NEW MESSAGE
+   ========================= */
+
+socket.on(
+    "new_dm_message",
+    function(data){
+
+        const container =
+            document.getElementById(
+                "messages"
+            );
+
+        const empty =
+            container.querySelector(
+                ".empty"
+            );
+
+        if(empty){
+            container.innerHTML = "";
+        }
+
+        addMessage(data);
+
+        scrollBottom();
+
+    }
+);
+
+
+/* =========================
+   LEAVE
+   ========================= */
+
+window.addEventListener(
+    "beforeunload",
+    function(){
+
+        socket.emit(
+            "leave_dm",
+            {
+                conversation_id:
+                    conversationId
+            }
+        );
+
+    }
+);
+
+
+/* =========================
+   CURRENT USER
+   ========================= */
+
+async function loadMe(){
+
+    const response =
+        await fetch(
+            "/api/me",
+            {
+                cache:"no-store"
+            }
+        );
+
+    const data =
+        await response.json();
+
+    if(!data.logged_in){
+
+        window.location.href = "/";
+
+        return;
+    }
+
+    currentUserId =
+        data.id;
+
+}
+
+
+/* =========================
+   READ
+   ========================= */
+
+function markMessagesRead(){
+
+    socket.emit(
+        "dm_mark_read",
+        {
+            conversation_id:
+                conversationId
+        }
+    );
+
+}
+
+
+/* =========================
+   LOAD MESSAGES
+   ========================= */
+
+async function loadMessages(){
+
+    markMessagesRead();
+
+    const container =
+        document.getElementById(
+            "messages"
+        );
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/dm/" +
+                conversationId +
+                "/messages",
+                {
+                    cache:"no-store"
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                data.error ||
+                "Mesajlar yüklənmədi."
+            );
+
+        }
+
+        container.innerHTML = "";
+
+
+        if(!data.length){
+
+            container.innerHTML =
+                '<div class="empty">💬 Hələ mesaj yoxdur.</div>';
+
+            return;
+        }
+
+
+        data.forEach(
+            addMessage
+        );
+
+
+        scrollBottom();
+
+
+        const other =
+            data.find(
+                x =>
+                    Number(x.sender_id) !==
+                    Number(currentUserId)
+            );
+
+        const otherAvatarMessage =
+            data.find(
+                x =>
+                    Number(x.sender_id) !==
+                    Number(currentUserId) &&
+                    x.avatar
+            );
+
+
+        if(other){
+
+            currentOtherUserId =
+                other.sender_id;
+
+            document
+                .getElementById(
+                    "username"
+                )
+                .textContent =
+                other.username ||
+                "İstifadəçi";
+
+            updateHeaderAvatar(
+                otherAvatarMessage
+                    ? otherAvatarMessage.avatar
+                    : ""
+            );
+
+            document
+                .getElementById(
+                    "chatStatus"
+                )
+                .textContent =
+                "UniMəkan istifadəçisi";
+
+        }
+
+    }catch(error){
+
+        console.error(
+            error
+        );
+
+        container.innerHTML =
+            '<div class="empty">❌ ' +
+            escapeHtml(
+                error.message
+            ) +
+            '</div>';
+
+    }
+
+}
+
+
+/* =========================
+   ADD MESSAGE
+   ========================= */
+
+function addMessage(data){
+
+    const container =
+        document.getElementById(
+            "messages"
+        );
+
+
+    const item =
+        document.createElement(
+            "div"
+        );
+
+
+    const mine =
+        Number(
+            data.sender_id
+        ) ===
+        Number(
+            currentUserId
+        );
+
+
+    item.className =
+        "message" +
+        (
+            mine
+            ? " mine"
+            : ""
+        );
+
+
+    item.dataset.senderId =
+        data.sender_id;
+
+
+    item.dataset.messageId =
+        data.id;
+
+
+    /* REPLY */
+
+    item.addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target.closest(
+                    ".read-status"
+                )
+            ){
+                return;
+            }
+
+            startReply(data);
+
+        }
+    );
+
+
+    /* AVATAR */
+
+    const avatar =
+        document.createElement(
+            "div"
+        );
+
+    avatar.className =
+        "message-avatar";
+
+
+    if(data.avatar){
+
+        avatar.innerHTML = "";
+
+        const img =
+            document.createElement(
+                "img"
+            );
+
+        img.src =
+            data.avatar;
+
+        img.alt = "";
+
+        img.style.cssText =
+            "display:block;width:100%;height:100%;object-fit:cover;";
+
+        img.onerror =
+            function(){
+
+                avatar.innerHTML =
+                    "👤";
+
+            };
+
+        avatar.appendChild(
+            img
+        );
+
+    }else{
+
+        avatar.textContent =
+            "👤";
+
+    }
+
+
+    /* BUBBLE */
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+    bubble.className =
+        "bubble";
+
+
+    /* REPLIED MESSAGE */
+
+    if(data.reply_to_id){
+
+        const reply =
+            document.createElement(
+                "div"
+            );
+
+        reply.className =
+            "reply-preview";
+
+
+        const replyName =
+            document.createElement(
+                "div"
+            );
+
+        replyName.className =
+            "reply-preview-name";
+
+
+        replyName.textContent =
+            "↩️ " +
+            (
+                data.reply_username ||
+                "Mesaj"
+            );
+
+
+        const replyMessage =
+            document.createElement(
+                "div"
+            );
+
+        replyMessage.className =
+            "reply-preview-text";
+
+
+        replyMessage.textContent =
+            data.reply_message ||
+            "Mesaj";
+
+
+        reply.appendChild(
+            replyName
+        );
+
+        reply.appendChild(
+            replyMessage
+        );
+
+
+        reply.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                const target =
+                    document.querySelector(
+                        '[data-message-id="' +
+                        data.reply_to_id +
+                        '"]'
+                    );
+
+
+                if(target){
+
+                    target.scrollIntoView({
+                        behavior:"smooth",
+                        block:"center"
+                    });
+
+
+                    target.style.background =
+                        "rgba(108,124,255,.20)";
+
+
+                    setTimeout(
+                        function(){
+
+                            target.style.background =
+                                "";
+
+                        },
+                        900
+                    );
+
+                }
+
+            };
+
+
+        bubble.appendChild(
+            reply
+        );
+
+    }
+
+
+    /* USERNAME */
+
+    const senderName =
+        document.createElement(
+            "div"
+        );
+
+
+    senderName.className =
+        "sender-name";
+
+
+    senderName.textContent =
+        data.username ||
+        "İstifadəçi";
+
+
+    senderName.onclick =
+        function(event){
+
+            event.stopPropagation();
+
+            if(data.sender_id){
+
+                openPublicProfile(
+                    data.sender_id
+                );
+
+            }
+
+        };
+
+
+    bubble.appendChild(
+        senderName
+    );
+
+
+    /* MESSAGE */
+
+    const messageText =
+        document.createElement(
+            "div"
+        );
+
+
+    messageText.className =
+        "message-text";
+
+
+    messageText.textContent =
+        data.message;
+
+
+    bubble.appendChild(
+        messageText
+    );
+
+
+    /* IMAGE */
+
+    if(data.image_url){
+
+        const image =
+            document.createElement(
+                "img"
+            );
+
+        image.src =
+            data.image_url;
+
+        image.alt =
+            "Şəkil";
+
+        image.loading =
+            "lazy";
+
+        image.style.cssText =
+            "display:block;max-width:min(78vw,420px);max-height:55vh;width:auto;height:auto;border-radius:12px;object-fit:cover;cursor:pointer;margin:4px 0 6px;";
+
+        image.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                openImagePreview(
+                    data.image_url
+                );
+
+            };
+
+        bubble.appendChild(
+            image
+        );
+
+    }
+
+
+    /* AUDIO */
+
+    if(data.audio_url){
+
+        const voice = document.createElement(
+            "div"
+        );
+
+        voice.className = "voice-message";
+
+        const playButton =
+            document.createElement("button");
+
+        playButton.type = "button";
+        playButton.className = "voice-play";
+        playButton.textContent = "▶";
+
+        const progress =
+            document.createElement("div");
+
+        progress.className = "voice-progress";
+
+        const waveform =
+            document.createElement("div");
+
+        waveform.className = "voice-waveform";
+
+        let waveformBars = [];
+
+        try{
+
+            if(data.waveform){
+
+                const parsed =
+                    typeof data.waveform === "string"
+                    ? JSON.parse(data.waveform)
+                    : data.waveform;
+
+                if(
+                    Array.isArray(parsed) &&
+                    parsed.length
+                ){
+
+                    waveformBars = parsed;
+
+                }
+
+            }
+
+        }
+        catch(error){
+
+            console.error(
+                "❌ Waveform oxunmadı:",
+                error
+            );
+
+        }
+
+        if(!waveformBars.length){
+
+            waveformBars = [
+                5,9,14,8,18,11,22,15,27,12,
+                20,30,17,24,10,19,28,14,23,8,
+                17,26,13,21,31,16,24,11,19,28,
+                15,23,9,18,26,13,21,7,16,24,
+                12,20,29,15,23,10,18,27,14,22
+            ];
+
+        }
+
+        waveformBars.forEach(
+            function(height){
+
+                const bar =
+                    document.createElement("span");
+
+                bar.className =
+                    "voice-wave-bar";
+
+                bar.style.height =
+                    height + "px";
+
+                waveform.appendChild(
+                    bar
+                );
+
+            }
+        );
+
+        const progressBar =
+            document.createElement("div");
+
+        progressBar.className =
+            "voice-progress-bar";
+
+        progress.appendChild(
+            waveform
+        );
+
+        progress.appendChild(
+            progressBar
+        );
+
+        const time =
+            document.createElement("span");
+
+        time.className = "voice-time";
+        time.textContent = "0:00";
+
+        /* PLAYBACK SPEED */
+
+        const speedButton =
+            document.createElement("button");
+
+        speedButton.type = "button";
+        speedButton.className = "voice-speed";
+        speedButton.textContent = "1x";
+
+        const speeds = [
+            1,
+            1.5,
+            2
+        ];
+
+        let speedIndex = 0;
+
+        speedButton.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                speedIndex =
+                    (speedIndex + 1) %
+                    speeds.length;
+
+                const speed =
+                    speeds[speedIndex];
+
+                audio.playbackRate =
+                    speed;
+
+                speedButton.textContent =
+                    speed + "x";
+
+            };
+
+        const audio =
+            document.createElement("audio");
+
+        audio.src = data.audio_url;
+        audio.preload = "metadata";
+
+        playButton.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                if(audio.paused){
+
+                    audio.play();
+
+                }else{
+
+                    audio.pause();
+
+                }
+
+            };
+
+        audio.addEventListener(
+            "play",
+            function(){
+
+                playButton.textContent = "❚❚";
+
+                voice.classList.add(
+                    "is-playing"
+                );
+
+            }
+        );
+
+        audio.addEventListener(
+            "pause",
+            function(){
+
+                playButton.textContent = "▶";
+
+                voice.classList.remove(
+                    "is-playing"
+                );
+
+            }
+        );
+
+        audio.addEventListener(
+            "ended",
+            function(){
+
+                playButton.textContent = "▶";
+                progressBar.style.width = "0%";
+                time.textContent = "0:00";
+
+            }
+        );
+
+        /* AUDIO DURATION */
+
+        audio.addEventListener(
+            "loadedmetadata",
+            function(){
+
+                if(!isFinite(audio.duration)){
+                    return;
+                }
+
+                const totalMinutes =
+                    Math.floor(
+                        audio.duration / 60
+                    );
+
+                const totalSeconds =
+                    Math.floor(
+                        audio.duration % 60
+                    )
+                    .toString()
+                    .padStart(2, "0");
+
+                time.textContent =
+                    totalMinutes +
+                    ":" +
+                    totalSeconds;
+
+            }
+        );
+
+        audio.addEventListener(
+            "timeupdate",
+            function(){
+
+                if(!audio.duration){
+                    return;
+                }
+
+                const percent =
+                    (audio.currentTime /
+                     audio.duration) * 100;
+
+                progressBar.style.width =
+                    percent + "%";
+
+                const bars =
+                    waveform.querySelectorAll(
+                        ".voice-wave-bar"
+                    );
+
+                const activeCount =
+                    Math.floor(
+                        bars.length *
+                        percent / 100
+                    );
+
+                bars.forEach(
+                    function(bar, index){
+
+                        bar.classList.toggle(
+                            "played",
+                            index < activeCount
+                        );
+
+                    }
+                );
+
+                const minutes =
+                    Math.floor(
+                        audio.currentTime / 60
+                    );
+
+                const seconds =
+                    Math.floor(
+                        audio.currentTime % 60
+                    )
+                    .toString()
+                    .padStart(2, "0");
+
+                time.textContent =
+                    minutes + ":" + seconds;
+
+            }
+        );
+
+        progress.addEventListener(
+            "click",
+            function(event){
+
+                event.stopPropagation();
+
+                if(!audio.duration){
+                    return;
+                }
+
+                const rect =
+                    progress.getBoundingClientRect();
+
+                const percent =
+                    (event.clientX - rect.left) /
+                    rect.width;
+
+                audio.currentTime =
+                    percent * audio.duration;
+
+            }
+        );
+
+        voice.appendChild(
+            playButton
+        );
+
+        voice.appendChild(
+            progress
+        );
+
+        voice.appendChild(
+            time
+        );
+
+        voice.appendChild(
+            speedButton
+        );
+
+        voice.appendChild(
+            audio
+        );
+
+        voice.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+            };
+
+        bubble.appendChild(
+            voice
+        );
+
+    }
+
+    /* META */
+
+    const meta =
+        document.createElement(
+            "div"
+        );
+
+
+    meta.className =
+        "message-meta";
+
+
+    const time =
+        document.createElement(
+            "span"
+        );
+
+
+    time.className =
+        "message-time";
+
+
+    time.textContent =
+        data.created_at ||
+        "";
+
+
+    meta.appendChild(
+        time
+    );
+
+
+    if(mine){
+
+        const status =
+            document.createElement(
+                "span"
+            );
+
+
+        status.className =
+            "read-status";
+
+
+        status.textContent =
+            data.read_at
+            ? "✓✓"
+            : "✓";
+
+
+        meta.appendChild(
+            status
+        );
+
+    }
+
+
+    bubble.appendChild(
+        meta
+    );
+
+
+    /* LAYOUT */
+
+    if(mine){
+
+        item.appendChild(
+            bubble
+        );
+
+        item.appendChild(
+            avatar
+        );
+
+    }else{
+
+        item.appendChild(
+            avatar
+        );
+
+        item.appendChild(
+            bubble
+        );
+
+    }
+
+
+    container.appendChild(
+        item
+    );
+
+}
+
+
+/* =========================
+   HEADER AVATAR
+   ========================= */
+
+function updateHeaderAvatar(avatarUrl){
+
+    const avatar =
+        document.getElementById("avatar");
+
+    if(!avatar){
+        return;
+    }
+
+    avatar.replaceChildren();
+
+    if(!avatarUrl){
+        avatar.textContent = "👤";
+        return;
+    }
+
+    const img =
+        document.createElement("img");
+
+    img.src = avatarUrl;
+    img.alt = "";
+
+    img.onload = function(){
+        avatar.replaceChildren(img);
+    };
+
+    img.onerror = function(){
+        avatar.replaceChildren();
+        avatar.textContent = "👤";
+    };
+
+}
+
+/* =========================
+   PROFILE
+   ========================= */
+
+function openPublicProfile(
+    userId
+){
+
+    if(!userId){
+        return;
+    }
+
+    window.location.href =
+        "/community/1?profile=" +
+        userId;
+
+}
+
+
+function openCurrentProfile(){
+
+    if(
+        currentOtherUserId
+    ){
+
+        openPublicProfile(
+            currentOtherUserId
+        );
+
+    }
+
+}
+
+
+/* =========================
+   REPLY
+   ========================= */
+
+function startReply(data){
+
+    replyingToId =
+        Number(
+            data.id
+        );
+
+
+    replyingToText =
+        data.message ||
+        "";
+
+
+    const box =
+        document.getElementById(
+            "replyBox"
+        );
+
+
+    const text =
+        document.getElementById(
+            "replyText"
+        );
+
+
+    if(!box || !text){
+        return;
+    }
+
+
+    text.textContent =
+        replyingToText;
+
+
+    box.style.display =
+        "block";
+
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    if(input){
+        input.focus();
+    }
+
+}
+
+
+function cancelReply(){
+
+    replyingToId =
+        null;
+
+    replyingToText =
+        "";
+
+
+    const box =
+        document.getElementById(
+            "replyBox"
+        );
+
+
+    if(box){
+
+        box.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =========================
+   SEND
+   ========================= */
+
+
+async function handleImageSelect(event){
+
+    const input = event.target;
+    const file = input.files && input.files[0];
+
+    if(!file){
+        return;
+    }
+
+    if(file.size > 5 * 1024 * 1024){
+
+        alert("Şəkil maksimum 5 MB ola bilər.");
+
+        input.value = "";
+        return;
+    }
+
+    const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if(!allowed.includes(file.type)){
+
+        alert(
+            "Yalnız JPG, PNG və WebP şəkilləri göndərə bilərsən."
+        );
+
+        input.value = "";
+        return;
+    }
+
+    try{
+
+        const formData = new FormData();
+
+        formData.append(
+            "image",
+            file
+        );
+
+        const response =
+            await fetch(
+                "/api/dm/upload",
+                {
+                    method:"POST",
+                    body:formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                data.error ||
+                "Şəkil yüklənmədi."
+            );
+        }
+
+        console.log(
+            "✅ Şəkil yükləndi:",
+            data.image_url
+        );
+
+        alert(
+            "✅ Şəkil serverə yükləndi."
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "❌ " + error.message
+        );
+
+    }finally{
+
+        input.value = "";
+
+    }
+
+}
+
+
+async function sendMessage(){
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    const button =
+        document.getElementById(
+            "sendButton"
+        );
+
+
+    const message =
+        input.value.trim();
+
+
+    if(!message){
+        return;
+    }
+
+
+    button.disabled =
+        true;
+
+
+    socket.emit(
+        "send_dm_live",
+        {
+            conversation_id:
+                conversationId,
+
+            message:
+                message,
+
+            reply_to_id:
+                replyingToId
+        }
+    );
+
+
+    input.value =
+        "";
+
+
+    cancelReply();
+
+
+    button.disabled =
+        false;
+
+
+    input.focus();
+
+}
+
+
+/* =========================
+   SCROLL
+   ========================= */
+
+function scrollBottom(){
+
+    const container =
+        document.getElementById(
+            "messages"
+        );
+
+
+    container.scrollTop =
+        container.scrollHeight;
+
+}
+
+
+/* =========================
+   ENTER
+   ========================= */
+
+document
+    .getElementById(
+        "messageInput"
+    )
+    .addEventListener(
+        "keydown",
+        function(event){
+
+            if(event.key === "Enter"){
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        }
+    );
+
+
+/* =========================
+   ESC
+   ========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            cancelReply();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   ESCAPE HTML
+   ========================= */
+
+function escapeHtml(value){
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        value ?? "";
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =========================
+   VOICE RECORDING
+   ========================= */
+
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecordingVoice = false;
+
+async function toggleVoiceRecording(){
+
+    const button =
+        document.getElementById("voiceButton");
+
+    if(isRecordingVoice){
+
+        if(mediaRecorder){
+            mediaRecorder.stop();
+        }
+
+        return;
+    }
+
+    if(!navigator.mediaDevices ||
+       !navigator.mediaDevices.getUserMedia){
+
+        alert("Bu cihazda mikrofon dəstəyi yoxdur.");
+        return;
+    }
+
+    try{
+
+        const stream =
+            await navigator.mediaDevices.getUserMedia({
+                audio:true
+            });
+
+        audioChunks = [];
+
+        mediaRecorder =
+            new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable =
+            function(event){
+
+                if(event.data.size > 0){
+
+                    audioChunks.push(
+                        event.data
+                    );
+
+                }
+
+            };
+
+        mediaRecorder.onstop =
+            async function(){
+
+                stream
+                    .getTracks()
+                    .forEach(
+                        track => track.stop()
+                    );
+
+                isRecordingVoice = false;
+
+                if(button){
+
+                    button.textContent =
+                        "🎙️";
+
+                    button.classList.remove(
+                        "recording"
+                    );
+
+                }
+
+                const mimeType =
+                    mediaRecorder.mimeType ||
+                    "audio/webm";
+
+                const audioBlob =
+                    new Blob(
+                        audioChunks,
+                        {
+                            type:mimeType
+                        }
+                    );
+
+                if(!audioBlob.size){
+
+                    console.log(
+                        "❌ Səs faylı boşdur."
+                    );
+
+                    return;
+                }
+
+                console.log(
+                    "🎙️ Səs yazıldı:",
+                    audioBlob.size,
+                    "bytes"
+                );
+
+
+                /* =========================
+                   REAL WAVEFORM
+                   ========================= */
+
+                let waveformData = [];
+
+                try{
+
+                    const AudioContextClass =
+                        window.AudioContext ||
+                        window.webkitAudioContext;
+
+                    const audioContext =
+                        new AudioContextClass();
+
+                    const arrayBuffer =
+                        await audioBlob.arrayBuffer();
+
+                    const audioBuffer =
+                        await audioContext.decodeAudioData(
+                            arrayBuffer
+                        );
+
+                    const channelData =
+                        audioBuffer.getChannelData(0);
+
+                    const BAR_COUNT = 50;
+
+                    const blockSize =
+                        Math.max(
+                            1,
+                            Math.floor(
+                                channelData.length /
+                                BAR_COUNT
+                            )
+                        );
+
+                    for(
+                        let i = 0;
+                        i < BAR_COUNT;
+                        i++
+                    ){
+
+                        const start =
+                            i * blockSize;
+
+                        const end =
+                            Math.min(
+                                start + blockSize,
+                                channelData.length
+                            );
+
+                        let peak = 0;
+
+                        for(
+                            let j = start;
+                            j < end;
+                            j++
+                        ){
+
+                            const value =
+                                Math.abs(
+                                    channelData[j]
+                                );
+
+                            if(value > peak){
+                                peak = value;
+                            }
+
+                        }
+
+                        const height =
+                            Math.max(
+                                5,
+                                Math.min(
+                                    30,
+                                    Math.round(
+                                        peak * 30
+                                    )
+                                )
+                            );
+
+                        waveformData.push(
+                            height
+                        );
+
+                    }
+
+                    await audioContext.close();
+
+                    console.log(
+                        "〰️ REAL WAVEFORM:",
+                        waveformData
+                    );
+
+                }
+                catch(waveError){
+
+                    console.error(
+                        "❌ Waveform xətası:",
+                        waveError
+                    );
+
+                    waveformData =
+                        Array(50).fill(8);
+
+                }
+
+
+                /* =========================
+                   AUDIO UPLOAD
+                   ========================= */
+
+                try{
+
+                    const formData =
+                        new FormData();
+
+                    let extension =
+                        "webm";
+
+                    if(
+                        mimeType.includes("ogg")
+                    ){
+
+                        extension =
+                            "ogg";
+
+                    }
+                    else if(
+                        mimeType.includes("mp4") ||
+                        mimeType.includes("m4a")
+                    ){
+
+                        extension =
+                            "m4a";
+
+                    }
+
+                    formData.append(
+                        "audio",
+                        audioBlob,
+                        "voice." + extension
+                    );
+
+                    formData.append(
+                        "waveform",
+                        JSON.stringify(
+                            waveformData
+                        )
+                    );
+
+
+                    const response =
+                        await fetch(
+                            "/api/dm/audio/upload",
+                            {
+                                method:"POST",
+                                body:formData
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if(
+                        !response.ok ||
+                        !result.success ||
+                        !result.audio_url
+                    ){
+
+                        console.error(
+                            "❌ Audio upload xətası:",
+                            result
+                        );
+
+                        alert(
+                            result.error ||
+                            "Səs göndərilə bilmədi."
+                        );
+
+                        return;
+                    }
+
+
+                    console.log(
+                        "✅ Audio serverə yükləndi:",
+                        result.audio_url
+                    );
+
+
+                    socket.emit(
+                        "send_dm_audio",
+                        {
+                            conversation_id:
+                                conversationId,
+
+                            audio_url:
+                                result.audio_url,
+
+                            waveform:
+                                JSON.stringify(
+                                    waveformData
+                                )
+                        }
+                    );
+
+                }
+                catch(error){
+
+                    console.error(
+                        "❌ Audio göndərmə xətası:",
+                        error
+                    );
+
+                    alert(
+                        "Səs göndərilərkən xəta baş verdi."
+                    );
+
+                }
+
+            };
+
+
+        mediaRecorder.start();
+
+        isRecordingVoice = true;
+
+
+        if(button){
+
+            button.textContent =
+                "⏹️";
+
+            button.classList.add(
+                "recording"
+            );
+
+        }
+
+
+        console.log(
+            "🎙️ Səs yazılır..."
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "❌ Mikrofon xətası:",
+            error
+        );
+
+        alert(
+            "Mikrofona giriş icazəsi verilmədi."
+        );
+
+    }
+
+}
+
+/* =========================
+   IMAGE UPLOAD
+   ========================= */
+
+document
+    .getElementById("imageInput")
+    .addEventListener(
+        "change",
+        async function(){
+
+            const input = this;
+
+            if(!input.files || !input.files.length){
+                return;
+            }
+
+            const file = input.files[0];
+
+            if(file.size > 5 * 1024 * 1024){
+                alert("Şəkil maksimum 5 MB ola bilər.");
+                input.value = "";
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append(
+                "image",
+                file
+            );
+
+            try{
+
+                const response =
+                    await fetch(
+                        "/api/dm/upload",
+                        {
+                            method:"POST",
+                            body:formData
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if(!response.ok){
+                    throw new Error(
+                        data.error ||
+                        "Şəkil yüklənmədi."
+                    );
+                }
+
+                socket.emit(
+                    "send_dm_image",
+                    {
+                        conversation_id:
+                            conversationId,
+
+                        image_url:
+                            data.image_url
+                    }
+                );
+
+            }catch(error){
+
+                console.error(error);
+
+                alert(
+                    error.message ||
+                    "Şəkil göndərilmədi."
+                );
+
+            }finally{
+
+                input.value = "";
+
+            }
+
+        }
+    );
+
+
+/* =========================
+   IMAGE PREVIEW
+   ========================= */
+
+function openImagePreview(url){
+
+    console.log("IMAGE PREVIEW URL:", url);
+
+    let preview =
+        document.getElementById("imagePreview");
+
+    if(!preview){
+
+        preview =
+            document.createElement("div");
+
+        preview.id =
+            "imagePreview";
+
+        preview.style.cssText =
+            "position:fixed!important;" +
+            "left:0!important;" +
+            "top:0!important;" +
+            "right:0!important;" +
+            "bottom:0!important;" +
+            "width:100vw!important;" +
+            "height:100vh!important;" +
+            "z-index:2147483647!important;" +
+            "display:flex!important;" +
+            "align-items:center!important;" +
+            "justify-content:center!important;" +
+            "background:rgba(0,0,0,.94)!important;" +
+            "padding:20px!important;" +
+            "box-sizing:border-box!important;";
+
+        const img =
+            document.createElement("img");
+
+        img.id =
+            "imagePreviewImg";
+
+        img.src =
+            url;
+
+        img.alt =
+            "Şəkil";
+
+        img.style.cssText =
+            "display:block!important;" +
+            "visibility:visible!important;" +
+            "opacity:1!important;" +
+            "max-width:92vw!important;" +
+            "max-height:88vh!important;" +
+            "width:auto!important;" +
+            "height:auto!important;" +
+            "object-fit:contain!important;" +
+            "border-radius:16px!important;";
+
+        img.onerror =
+            function(){
+                console.log(
+                    "IMAGE PREVIEW ERROR:",
+                    url
+                );
+            };
+
+        const close =
+            document.createElement("button");
+
+        close.textContent =
+            "×";
+
+        close.type =
+            "button";
+
+        close.style.cssText =
+            "position:absolute!important;" +
+            "top:18px!important;" +
+            "right:18px!important;" +
+            "width:46px!important;" +
+            "height:46px!important;" +
+            "z-index:2147483647!important;" +
+            "border:0!important;" +
+            "border-radius:50%!important;" +
+            "background:rgba(255,255,255,.2)!important;" +
+            "color:white!important;" +
+            "font-size:30px!important;";
+
+        close.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                closeImagePreview();
+
+            };
+
+        preview.appendChild(img);
+        preview.appendChild(close);
+
+        preview.onclick =
+            function(event){
+
+                if(event.target === preview){
+
+                    closeImagePreview();
+
+                }
+
+            };
+
+        document.body.appendChild(
+            preview
+        );
+
+    }else{
+
+        const img =
+            document.getElementById(
+                "imagePreviewImg"
+            );
+
+        if(img){
+
+            img.src = url;
+
+        }
+
+        preview.style.display =
+            "flex";
+
+    }
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeImagePreview(){
+
+    const preview =
+        document.getElementById(
+            "imagePreview"
+        );
+
+    if(preview){
+
+        preview.classList.remove(
+            "show"
+        );
+
+        setTimeout(
+            function(){
+
+                preview.style.display =
+                    "none";
+
+            },
+            180
+        );
+
+    }
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+            closeImagePreview();
+        }
+
+    }
+);
+
+/* =========================
+   START
+   ========================= */
+
+async function start(){
+
+    await loadMe();
+
+    await loadMessages();
+
+}
+
+
+start();
+
+</script>
+
+
+<style>
+/* ===== AVATAR FINAL FIX ===== */
+
+.chat-avatar-wrap{
+    position:relative !important;
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    max-width:44px !important;
+    flex-shrink:0 !important;
+}
+
+.chat-avatar-wrap #avatar{
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    max-width:44px !important;
+    min-height:44px !important;
+    max-height:44px !important;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    border-radius:50% !important;
+    overflow:hidden !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    background:#202735 !important;
+}
+
+.chat-avatar-wrap #avatar img{
+    display:block !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    min-width:100% !important;
+    min-height:100% !important;
+
+    max-width:none !important;
+    max-height:none !important;
+
+    object-fit:cover !important;
+    object-position:center !important;
+
+    margin:0 !important;
+    padding:0 !important;
+}
+
+.chat-avatar-wrap .online-dot{
+    z-index:5 !important;
+}
+</style>
+
+</body>
+</html>
+
+<style>
+/* ===== FINAL DM HEADER AVATAR ===== */
+
+.dm-header .chat-avatar-wrap{
+    position:relative !important;
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    max-width:44px !important;
+    flex:0 0 44px !important;
+    overflow:visible !important;
+}
+
+.dm-header .chat-avatar-wrap #avatar{
+    position:relative !important;
+
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    min-height:44px !important;
+    max-width:44px !important;
+    max-height:44px !important;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    border-radius:50% !important;
+    overflow:hidden !important;
+
+    display:block !important;
+
+    background:#202735 !important;
+}
+
+.dm-header .chat-avatar-wrap #avatar img{
+    position:absolute !important;
+    inset:0 !important;
+
+    display:block !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    min-width:100% !important;
+    min-height:100% !important;
+
+    max-width:100% !important;
+    max-height:100% !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-radius:50% !important;
+
+    object-fit:cover !important;
+    object-position:center !important;
+}
+
+.dm-header .online-dot{
+    position:absolute !important;
+    right:-1px !important;
+    bottom:-1px !important;
+    z-index:20 !important;
+}
+
+<style>
+/* =========================
+   IMAGE FULLSCREEN PREVIEW
+   ========================= */
+
+#imagePreview{
+    position:fixed !important;
+    inset:0 !important;
+    z-index:2147483647 !important;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.92);
+
+    backdrop-filter:blur(10px);
+
+    opacity:0;
+
+    transition:opacity .18s ease;
+
+    box-sizing:border-box;
+}
+
+#imagePreview.show{
+    opacity:1;
+}
+
+#imagePreviewImg{
+    display:block;
+
+    max-width:92vw !important;
+    max-height:88vh !important;
+
+    width:auto !important;
+    height:auto !important;
+
+    object-fit:contain;
+
+    border-radius:16px;
+
+    box-shadow:
+        0 15px 60px rgba(0,0,0,.65);
+}
+
+.image-preview-close{
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    width:46px;
+    height:46px;
+
+    border:0;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    color:#fff;
+
+    font-size:30px;
+    line-height:46px;
+
+    text-align:center;
+
+    z-index:2147483647;
+
+    cursor:pointer;
+}
+
+
+
+/* =========================
+   UNI MƏKAN VOICE MESSAGE
+   ========================= */
+
+.voice-message{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:292px;
+    max-width:100%;
+    min-height:64px;
+    padding:9px 11px;
+    margin:6px 0;
+    border-radius:19px;
+    background:rgba(255,255,255,.075);
+    border:1px solid rgba(255,255,255,.07);
+    box-sizing:border-box;
+    user-select:none;
+    overflow:hidden;
+    backdrop-filter:blur(8px);
+}
+
+.message.mine .voice-message{
+    background:rgba(108,124,255,.16);
+    border-color:rgba(108,124,255,.18);
+}
+
+
+/* PLAY */
+
+.voice-play{
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:#6c7cff;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    cursor:pointer;
+    padding:0 0 0 2px;
+    box-shadow:
+        0 5px 18px rgba(108,124,255,.30);
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        background .15s ease;
+}
+
+.voice-play:hover{
+    box-shadow:
+        0 7px 23px rgba(108,124,255,.40);
+    transform:scale(1.04);
+}
+
+.voice-play:active{
+    transform:scale(.90);
+}
+
+
+/* =========================
+   VOICE WAVEFORM FINAL
+   ========================= */
+
+.voice-progress{
+    position:relative;
+    flex:1;
+    height:38px;
+    display:flex;
+    align-items:center;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.voice-waveform{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2px;
+    padding:0 2px;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+}
+
+.voice-wave-bar{
+    flex:1;
+    min-width:2px;
+    max-width:4px;
+    border-radius:5px;
+    background:rgba(255,255,255,.30);
+    transition:
+        background .12s ease,
+        opacity .12s ease,
+        transform .12s ease;
+}
+
+.voice-wave-bar.played{
+    background:#6c7cff !important;
+    opacity:1 !important;
+}
+
+
+.voice-progress-bar{
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:0%;
+    background:transparent;
+    pointer-events:none;
+    z-index:2;
+}
+
+.voice-progress::before,
+.voice-progress::after{
+    display:none !important;
+}
+
+.voice-message.is-playing
+.voice-wave-bar{
+    animation:
+        voiceWavePulse .75s ease-in-out infinite alternate;
+}
+
+.voice-message.is-playing
+.voice-wave-bar:nth-child(2n){
+    animation-delay:.08s;
+}
+
+.voice-message.is-playing
+.voice-wave-bar:nth-child(3n){
+    animation-delay:.16s;
+}
+
+.voice-message.is-playing
+.voice-wave-bar:nth-child(4n){
+    animation-delay:.24s;
+}
+
+@keyframes voiceWavePulse{
+    from{
+        transform:scaleY(.75);
+        opacity:.65;
+    }
+
+    to{
+        transform:scaleY(1.12);
+        opacity:1;
+    }
+}
+
+</style>

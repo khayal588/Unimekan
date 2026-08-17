@@ -1,0 +1,4853 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UniMəkan</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#080b12;
+    color:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:min(1100px,92%);
+    margin:auto;
+    padding:25px 0 70px;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 0 35px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:800;
+}
+
+.logo span{
+    opacity:.65;
+}
+
+.profile{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#151b26;
+    border:1px solid #293141;
+}
+
+.hero{
+    padding:35px 0 30px;
+}
+
+.hero h1{
+    font-size:clamp(40px,7vw,72px);
+    line-height:1.03;
+    margin:0;
+    letter-spacing:-2px;
+}
+
+.hero h1 span{
+    color:#8d98aa;
+}
+
+.hero p{
+    color:#9ca6b7;
+    font-size:19px;
+    line-height:1.6;
+    max-width:650px;
+    margin:22px 0 30px;
+}
+
+.search{
+    width:100%;
+    padding:18px 20px;
+    border-radius:15px;
+    border:1px solid #293141;
+    background:#111620;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.search:focus{
+    border-color:#647087;
+}
+
+.section{
+    margin-top:45px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:23px;
+    font-weight:700;
+}
+
+.see-all{
+    color:#8f99aa;
+    font-size:14px;
+}
+
+.communities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:17px;
+}
+
+.card{
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:20px;
+    padding:23px;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:#59657a;
+}
+
+.card-icon{
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    margin:0 0 9px;
+    font-size:19px;
+}
+
+.members{
+    color:#8993a5;
+    font-size:14px;
+}
+
+.create{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    margin-top:18px;
+    padding:17px;
+    border-radius:15px;
+    background:#f5f7fb;
+    color:#080b12;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+}
+
+.create:hover{
+    opacity:.9;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:55px;
+}
+
+.feature{
+    background:#0f141d;
+    border:1px solid #232b39;
+    border-radius:18px;
+    padding:22px;
+}
+
+.feature-icon{
+    font-size:27px;
+    margin-bottom:13px;
+}
+
+.feature h3{
+    margin:0 0 8px;
+    font-size:17px;
+}
+
+.feature p{
+    margin:0;
+    color:#8993a5;
+    font-size:14px;
+    line-height:1.5;
+}
+
+@media(max-width:650px){
+    .container{
+        width:94%;
+    }
+
+    .hero h1{
+        letter-spacing:-1px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+
+
+<style>
+.create{
+    border:0;
+    cursor:pointer;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-box{
+    width:min(450px,100%);
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:22px;
+    padding:25px;
+}
+
+.modal-title{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.modal-box input,
+.modal-box textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#080b12;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+.modal-box textarea{
+    min-height:100px;
+    resize:none;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+}
+
+.modal-buttons button{
+    flex:1;
+    padding:14px;
+    border-radius:12px;
+    border:0;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.cancel{
+    background:#202735;
+    color:white;
+}
+
+.submit{
+    background:#f5f7fb;
+    color:#080b12;
+}
+
+.auth-tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.auth-tab{
+    flex:1;
+    padding:12px;
+    border:1px solid #293141;
+    border-radius:12px;
+    background:#202735;
+    color:#9ca6b7;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.auth-tab.active{
+    background:#f5f7fb;
+    color:#080b12;
+}
+
+.auth-error{
+    color:#ff6b6b;
+    font-size:14px;
+    margin:5px 0 12px;
+    min-height:18px;
+}
+
+.user-box{
+    text-align:center;
+}
+
+.user-name{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.logout{
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:#202735;
+    color:white;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.profile-btn{
+    border:1px solid #293141;
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+
+<style>
+/* 💬 DM LIST FULLSCREEN */
+
+#dmListBox{
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100vh !important;
+    background:#080a10 !important;
+    z-index:999999 !important;
+    display:none;
+    align-items:stretch !important;
+    justify-content:stretch !important;
+    padding:0 !important;
+}
+
+#dmListBox .profile-card{
+    width:100% !important;
+    max-width:none !important;
+    height:100vh !important;
+    max-height:none !important;
+    border-radius:0 !important;
+    margin:0 !important;
+    background:#0d1018 !important;
+    display:flex !important;
+    flex-direction:column !important;
+}
+
+#dmListBox .profile-close{
+    position:absolute !important;
+    right:18px !important;
+    top:14px !important;
+    z-index:10 !important;
+}
+
+#dmList{
+    flex:1 !important;
+    overflow-y:auto !important;
+}
+</style>
+
+<style>
+#editProfileBox{
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100vh !important;
+    background:rgba(0,0,0,.72) !important;
+    z-index:999999 !important;
+    display:none;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:20px !important;
+}
+
+#editProfileBox .profile-card{
+    width:100% !important;
+    max-width:520px !important;
+    max-height:90vh !important;
+    overflow-y:auto !important;
+    background:#111621 !important;
+    border:1px solid #293141 !important;
+    border-radius:22px !important;
+    padding:24px !important;
+    position:relative !important;
+    box-shadow:0 20px 60px rgba(0,0,0,.55) !important;
+}
+
+#editProfileBox .profile-close{
+    position:absolute !important;
+    right:16px !important;
+    top:12px !important;
+    z-index:5 !important;
+}
+</style>
+
+
+<style>
+/* ===== GLOBAL USER SEARCH ===== */
+
+.global-search-wrap{
+    position:relative;
+}
+
+.global-search-button{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#111620;
+    color:#fff;
+    font-size:19px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.global-search-button:hover{
+    background:#1a2130;
+    transform:translateY(-1px);
+}
+
+.global-search-panel{
+    display:none;
+    position:absolute;
+    top:50px;
+    right:0;
+    width:min(330px, calc(100vw - 30px));
+    background:#111620;
+    border:1px solid #293141;
+    border-radius:16px;
+    padding:12px;
+    z-index:9999;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+
+.global-search-input{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #293141;
+    background:#0b1018;
+    color:#fff;
+    outline:none;
+    font-size:14px;
+}
+
+.global-search-input:focus{
+    border-color:#5969ff;
+}
+
+.global-search-results{
+    margin-top:8px;
+}
+
+.global-search-result{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.global-search-result:hover{
+    background:#171e2a;
+}
+
+.global-search-avatar{
+    width:40px;
+    height:40px;
+    min-width:40px;
+    border-radius:50%;
+    background:#202735;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:18px;
+}
+
+.global-search-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.global-search-name{
+    font-weight:700;
+    color:#fff;
+    font-size:14px;
+}
+
+.global-search-info{
+    color:#8f99aa;
+    font-size:12px;
+    margin-top:3px;
+}
+
+@media(max-width:600px){
+
+    .global-search-panel{
+        position:fixed;
+        top:70px;
+        right:15px;
+        left:15px;
+        width:auto;
+    }
+
+}
+</style>
+
+
+<style>
+/* ===== UNIMEKAN SOCIAL AVATARS ===== */
+
+.um-story-avatar{
+    font-weight:800;
+    color:#fff;
+    font-size:22px;
+    font-family:Arial,sans-serif;
+}
+
+.um-avatar-elvin{
+    background:linear-gradient(135deg,#1688f5,#55b8ff);
+}
+
+.um-avatar-aysel{
+    background:linear-gradient(135deg,#9b5cff,#d47cff);
+}
+
+.um-avatar-murad{
+    background:linear-gradient(135deg,#08b889,#39d9a5);
+}
+
+.um-avatar-nermin{
+    background:linear-gradient(135deg,#f53691,#ff72b5);
+}
+
+.um-avatar-rauf{
+    background:linear-gradient(135deg,#ff9f16,#ffc34d);
+}
+
+.um-post-avatar{
+    color:#fff;
+    font-weight:800;
+    font-size:17px;
+}
+
+.um-post-avatar-elvin{
+    background:linear-gradient(135deg,#1688f5,#55b8ff);
+}
+
+.um-post-avatar-aysel{
+    background:linear-gradient(135deg,#9b5cff,#d47cff);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- =========================
+     UNIMEKAN SOCIAL HOME
+     DESIGN ONLY
+     ========================= -->
+
+<header class="um-home-header">
+
+    <div class="um-brand">
+        <div class="um-brand-logo">U</div>
+
+        <div class="um-brand-name">
+            UniMəkan
+        </div>
+    </div>
+
+    <div class="um-header-right">
+
+        <button
+            type="button"
+            class="um-header-icon"
+            onclick="toggleGlobalSearch()">
+            🔍
+        </button>
+
+        <button
+            type="button"
+            class="um-header-icon"
+            id="dmButton"
+            aria-label="Mesajlar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v6A3.5 3.5 0 0 1 16.5 15H11l-4.5 4v-4.2A3.5 3.5 0 0 1 4 11.5z"></path>
+            </svg>
+        </button>
+
+        <button
+            type="button"
+            class="um-header-icon"
+            aria-label="Bildirişlər">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+            </svg>
+        </button>
+
+        <button
+            type="button"
+            class="um-avatar-button"
+            onclick="document.getElementById('authBox').style.display='flex'; checkMe();"
+            aria-label="Profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+            </svg>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- GLOBAL SEARCH -->
+
+<div
+    id="globalSearchPanel"
+    class="global-search-panel">
+
+    <input
+        id="globalSearchInput"
+        class="global-search-input"
+        type="text"
+        placeholder="İstifadəçi adı axtar..."
+        autocomplete="off"
+        oninput="searchGlobalUsers(this.value)">
+
+    <div
+        id="globalSearchResults"
+        class="global-search-results">
+    </div>
+
+</div>
+
+
+<!-- UNIVERSITY BADGE -->
+
+<div class="um-university">
+
+    <div class="um-university-logo">
+        🎓
+    </div>
+
+    <div>
+        <strong>ADNSU</strong>
+        <span>Azərbaycan Dövlət Neft və Sənaye Universiteti</span>
+    </div>
+
+    <span class="um-verified">
+        ✓
+    </span>
+
+</div>
+
+
+<!-- STORIES -->
+
+<section class="um-stories">
+
+    <div class="um-story um-story-create">
+
+        <div class="um-story-avatar um-story-plus">
+            +
+        </div>
+
+        <span>Hekayə</span>
+
+    </div>
+
+
+    <div class="um-story">
+
+        <div class="um-story-avatar um-avatar-rauf">
+            R
+        </div>
+
+        <span>Elvin</span>
+
+    </div>
+
+
+    <div class="um-story">
+
+        <div class="um-story-avatar um-avatar-nermin">
+            N
+        </div>
+
+        <span>Aysel</span>
+
+    </div>
+
+
+    <div class="um-story">
+
+        <div class="um-story-avatar">
+            👨🏻‍🎓
+        </div>
+
+        <span>Murad</span>
+
+    </div>
+
+
+    <div class="um-story">
+
+        <div class="um-story-avatar">
+            👩🏻‍🎓
+        </div>
+
+        <span>Nərmin</span>
+
+    </div>
+
+
+    <div class="um-story">
+
+        <div class="um-story-avatar">
+            👨🏻‍🎓
+        </div>
+
+        <span>Rauf</span>
+
+    </div>
+
+</section>
+
+
+<!-- POST COMPOSER -->
+
+<section class="um-composer">
+
+    <div class="um-composer-top">
+
+        <div class="um-composer-avatar">
+            👤
+        </div>
+
+        <button
+            type="button"
+            class="um-composer-input">
+            Nə düşünürsən?
+        </button>
+
+    </div>
+
+
+    <div class="um-composer-actions">
+
+        <button type="button">
+            🖼️
+            <span>Şəkil</span>
+        </button>
+
+        <button type="button">
+            🎥
+            <span>Video</span>
+        </button>
+
+        <button type="button">
+            😊
+            <span>Hiss</span>
+        </button>
+
+        <button type="button">
+            📍
+            <span>Yer</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FEED -->
+
+<section class="um-feed">
+
+
+    <!-- POST 1 -->
+
+    <article class="um-post">
+
+        <div class="um-post-header">
+
+            <div class="um-post-user">
+
+                <div class="um-post-avatar um-post-avatar-elvin">
+                    E
+                </div>
+
+                <div>
+                    <strong>Elvin Məmmədov</strong>
+
+                    <span>
+                        ADNSU · 2 saat əvvəl
+                    </span>
+                </div>
+
+            </div>
+
+            <button class="um-more">
+                ⋯
+            </button>
+
+        </div>
+
+
+        <div class="um-post-text">
+
+            İmtahanlara hazırlaşanlar üçün
+            hansı mənbələrdən istifadə edirsiniz? 📚
+
+        </div>
+
+
+        <div class="um-post-image">
+            📚
+        </div>
+
+
+        <div class="um-post-stats">
+
+            <span>❤️ 24</span>
+            <span>💬 8 şərh</span>
+
+        </div>
+
+
+        <div class="um-post-actions">
+
+            <button>
+                ♡
+                <span>Bəyən</span>
+            </button>
+
+            <button>
+                💬
+                <span>Şərh</span>
+            </button>
+
+            <button>
+                ↗
+                <span>Paylaş</span>
+            </button>
+
+            <button class="um-save">
+                ♧
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <!-- POST 2 -->
+
+    <article class="um-post">
+
+        <div class="um-post-header">
+
+            <div class="um-post-user">
+
+                <div class="um-post-avatar um-post-avatar-aysel">
+                    A
+                </div>
+
+                <div>
+                    <strong>Aysel Əliyeva</strong>
+
+                    <span>
+                        ADNSU · 5 saat əvvəl
+                    </span>
+                </div>
+
+            </div>
+
+            <button class="um-more">
+                ⋯
+            </button>
+
+        </div>
+
+
+        <div class="um-post-text">
+
+            Bu gün universitetdə çox gözəl
+            bir gün oldu. 🌸
+
+        </div>
+
+
+        <div class="um-post-stats">
+
+            <span>❤️ 41</span>
+            <span>💬 12 şərh</span>
+
+        </div>
+
+
+        <div class="um-post-actions">
+
+            <button>
+                ♡
+                <span>Bəyən</span>
+            </button>
+
+            <button>
+                💬
+                <span>Şərh</span>
+            </button>
+
+            <button>
+                ↗
+                <span>Paylaş</span>
+            </button>
+
+            <button class="um-save">
+                ♧
+            </button>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- CREATE COMMUNITY -->
+
+<button
+    class="um-create-community"
+    onclick="openCreate()">
+
+    ＋
+    <span>İcma yarat</span>
+
+</button>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="um-bottom-nav">
+
+    <button class="active">
+        <img src="/static/icons/home.svg" class="um-nav-icon" alt="Ana səhifə">
+        <small>Ana səhifə</small>
+    </button>
+
+    <button>
+        <img src="/static/icons/compass.svg" class="um-nav-icon" alt="Kəşf et">
+        <small>Kəşf et</small>
+    </button>
+
+    <button class="um-main-plus">
+        +
+    </button>
+
+    <button id="dmButtonBottom">
+        <img src="/static/icons/message-circle.svg" class="um-nav-icon" alt="Mesajlar">
+        <small>Mesajlar</small>
+    </button>
+
+    <button
+        onclick="document.getElementById('authBox').style.display='flex'; checkMe();">
+
+        <img src="/static/icons/user.svg" class="um-nav-icon" alt="Profil">
+        <small>Profil</small>
+
+    </button>
+
+</nav>
+
+
+<!-- CREATE COMMUNITY MODAL -->
+
+<div id="createBox" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            Yeni icma yarat
+        </div>
+
+        <input
+            id="communityName"
+            placeholder="İcmanın adı">
+
+        <textarea
+            id="communityDesc"
+            placeholder="İcma haqqında qısa məlumat"></textarea>
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel"
+                onclick="closeCreate()">
+                Ləğv et
+            </button>
+
+            <button
+                class="submit"
+                onclick="createCommunity()">
+                Yarat
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DM LIST -->
+
+<div
+    id="dmListBox"
+    class="profile-modal"
+    style="display:none;">
+
+    <div class="profile-card">
+
+        <button
+            class="profile-close"
+            onclick="closeDMList()">
+            ×
+        </button>
+
+        <div style="
+            font-size:21px;
+            font-weight:700;
+            margin-bottom:18px;">
+            💬 Mesajlar
+        </div>
+
+        <div id="dmList">
+
+            <div style="
+                color:#8993a5;
+                text-align:center;
+                padding:25px;">
+                Söhbətlər yüklənir...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- AUTH -->
+
+<div id="authBox" class="modal">
+
+    <div class="modal-box">
+
+        <div
+            id="authTitle"
+            class="modal-title">
+            UniMəkan-a giriş
+        </div>
+
+        <div
+            id="authTabs"
+            class="auth-tabs">
+
+            <button
+                id="loginTab"
+                class="auth-tab active"
+                onclick="showLogin()">
+                Giriş
+            </button>
+
+            <button
+                id="registerTab"
+                class="auth-tab"
+                onclick="showRegister()">
+                Qeydiyyat
+            </button>
+
+        </div>
+
+        <div id="authForm">
+
+            <input
+                id="authUsername"
+                placeholder="İstifadəçi adı"
+                autocomplete="username">
+
+            <input
+                id="authPassword"
+                type="password"
+                placeholder="Şifrə"
+                autocomplete="current-password">
+
+            <div
+                id="authError"
+                class="auth-error">
+            </div>
+
+            <div class="modal-buttons">
+
+                <button
+                    class="cancel"
+                    onclick="closeAuth()">
+                    Ləğv et
+                </button>
+
+                <button
+                    id="authSubmit"
+                    class="submit"
+                    onclick="submitAuth()">
+                    Daxil ol
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="userBox"
+            class="user-box"
+            style="display:none">
+
+            <div style="
+                text-align:center;
+                padding:10px 0 20px;">
+
+                <div
+                    id="profileAvatar"
+                    style="
+                        width:86px;
+                        height:86px;
+                        margin:0 auto 12px;
+                        border-radius:50%;
+                        background:linear-gradient(135deg,#6c7cff,#9b6cff);
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        font-size:38px;
+                        overflow:hidden;">
+                    👤
+                </div>
+
+                <div
+                    id="userName"
+                    class="user-name">
+                </div>
+
+                <div
+                    id="profileBio"
+                    style="
+                        color:#8993a5;
+                        font-size:13px;
+                        margin-top:8px;
+                        line-height:1.5;">
+                </div>
+
+                <div
+                    id="studentInfo"
+                    style="
+                        margin-top:14px;
+                        text-align:left;
+                        font-size:13px;
+                        line-height:1.8;
+                        color:#cbd2df;">
+                </div>
+
+            </div>
+
+
+            <div style="
+                display:flex;
+                justify-content:space-around;
+                padding:14px 0;
+                margin-bottom:15px;
+                border-top:1px solid #202633;
+                border-bottom:1px solid #202633;">
+
+                <div style="text-align:center;">
+
+                    <strong id="communityCount">
+                        0
+                    </strong>
+
+                    <div style="
+                        font-size:12px;
+                        color:#8993a5;">
+                        İcmalar
+                    </div>
+
+                </div>
+
+                <div style="text-align:center;">
+
+                    <strong id="profileCreated">
+                        -
+                    </strong>
+
+                    <div style="
+                        font-size:12px;
+                        color:#8993a5;">
+                        Qoşulub
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="submit"
+                id="editProfileButton"
+                style="
+                    width:100%;
+                    margin-bottom:10px;">
+                ✏️ Profili redaktə et
+            </button>
+
+
+            <input
+                id="newUsername"
+                placeholder="Yeni username"
+                maxlength="30"
+                style="
+                    width:100%;
+                    padding:13px;
+                    border-radius:12px;
+                    border:1px solid #293141;
+                    background:#080b12;
+                    color:white;
+                    outline:none;">
+
+            <button
+                class="submit"
+                onclick="changeUsername()"
+                style="
+                    width:100%;
+                    margin-top:10px;">
+                ✏️ Username dəyiş
+            </button>
+
+            <button
+                class="logout"
+                onclick="logout()"
+                style="margin-top:12px;">
+                🚪 Çıxış
+            </button>
+
+            <div
+                id="usernameError"
+                style="
+                    color:#ff7b7b;
+                    font-size:13px;
+                    margin-top:10px;">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<style>
+/* =========================================================
+   UNIMEKAN HOME • SOCIAL FEED DESIGN
+   ========================================================= */
+
+:root{
+    --um-bg:#f6f7fb;
+    --um-card:#ffffff;
+    --um-text:#171923;
+    --um-muted:#858a99;
+    --um-line:#e8e9ef;
+    --um-blue:#5968ff;
+    --um-pink:#ff4fa3;
+}
+
+body{
+    margin:0;
+    background:var(--um-bg);
+    color:var(--um-text);
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:100%;
+    max-width:680px;
+    margin:0 auto;
+    padding:0 0 105px;
+}
+
+/* HEADER */
+
+.um-home-header{
+    height:68px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fff;
+    border-bottom:1px solid var(--um-line);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.um-brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.um-brand-logo{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#5968ff,#9c5cff);
+    color:#fff;
+    font-weight:900;
+    font-size:19px;
+    box-shadow:0 5px 15px rgba(89,104,255,.25);
+}
+
+.um-brand-name{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.um-header-right{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.um-header-icon,
+.um-avatar-button{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:#f1f2f7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.um-avatar-button{
+    background:linear-gradient(135deg,#5968ff,#ff4fa3);
+    color:#fff;
+}
+
+/* SEARCH */
+
+#globalSearchPanel{
+    position:fixed !important;
+    top:76px !important;
+    left:50% !important;
+    right:auto !important;
+    transform:translateX(-50%);
+    width:min(400px,calc(100vw - 28px)) !important;
+    z-index:1000;
+    background:#fff !important;
+    border:1px solid var(--um-line) !important;
+    box-shadow:0 15px 45px rgba(0,0,0,.12);
+}
+
+/* UNIVERSITY */
+
+.um-university{
+    margin:14px 14px 8px;
+    padding:12px 14px;
+    background:#fff;
+    border:1px solid var(--um-line);
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.um-university-logo{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:#eef0ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.um-university div:nth-child(2){
+    flex:1;
+    min-width:0;
+}
+
+.um-university strong{
+    display:block;
+    font-size:14px;
+}
+
+.um-university span:not(.um-verified){
+    display:block;
+    margin-top:3px;
+    color:var(--um-muted);
+    font-size:11px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.um-verified{
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#5968ff;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* STORIES */
+
+.um-stories{
+    display:flex;
+    gap:13px;
+    overflow-x:auto;
+    padding:8px 14px 15px;
+    scrollbar-width:none;
+}
+
+.um-stories::-webkit-scrollbar{
+    display:none;
+}
+
+.um-story{
+    flex:0 0 65px;
+    text-align:center;
+}
+
+.um-story span{
+    display:block;
+    margin-top:6px;
+    font-size:11px;
+    color:#555b69;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.um-story-avatar{
+    width:60px;
+    height:60px;
+    margin:auto;
+    border-radius:50%;
+    border:3px solid #fff;
+    outline:2px solid #5968ff;
+    background:linear-gradient(135deg,#e8eaff,#f9dff0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+}
+
+.um-story-create .um-story-avatar{
+    outline:2px solid #e0e1e8;
+    background:#f0f1f5;
+}
+
+.um-story-plus{
+    color:#5968ff;
+    font-size:28px;
+    font-weight:300;
+}
+
+/* COMPOSER */
+
+.um-composer{
+    background:#fff;
+    border-top:1px solid var(--um-line);
+    border-bottom:1px solid var(--um-line);
+    padding:15px 14px 11px;
+}
+
+.um-composer-top{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.um-composer-avatar{
+    flex:0 0 43px;
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#5968ff,#ff4fa3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:19px;
+}
+
+.um-composer-input{
+    flex:1;
+    height:43px;
+    border:1px solid #e1e3ea;
+    border-radius:22px;
+    background:#f6f7fa;
+    color:#858a99;
+    text-align:left;
+    padding:0 17px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.um-composer-actions{
+    display:flex;
+    justify-content:space-around;
+    margin-top:12px;
+    padding-top:11px;
+    border-top:1px solid #f0f1f4;
+}
+
+.um-composer-actions button{
+    border:0;
+    background:transparent;
+    color:#626878;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.um-composer-actions button:first-child{
+    color:#38a86b;
+}
+
+.um-composer-actions button:nth-child(2){
+    color:#5968ff;
+}
+
+.um-composer-actions button:nth-child(3){
+    color:#f29b38;
+}
+
+/* FEED */
+
+.um-feed{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:10px;
+}
+
+.um-post{
+    background:#fff;
+    border-top:1px solid var(--um-line);
+    border-bottom:1px solid var(--um-line);
+    padding:16px 14px 8px;
+}
+
+.um-post-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.um-post-user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.um-post-avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#e7eaff,#ffe3f0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+}
+
+.um-post-user strong{
+    display:block;
+    font-size:14px;
+}
+
+.um-post-user span{
+    display:block;
+    margin-top:3px;
+    color:var(--um-muted);
+    font-size:11px;
+}
+
+.um-more{
+    border:0;
+    background:transparent;
+    color:#777d8c;
+    font-size:23px;
+    cursor:pointer;
+}
+
+.um-post-text{
+    padding:13px 2px;
+    font-size:14px;
+    line-height:1.55;
+    color:#252936;
+}
+
+.um-post-image{
+    width:100%;
+    height:230px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#e8eaff,#f9dce9);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:58px;
+}
+
+.um-post-stats{
+    display:flex;
+    gap:15px;
+    padding:10px 3px 8px;
+    color:#858a99;
+    font-size:12px;
+}
+
+.um-post-actions{
+    display:flex;
+    align-items:center;
+    border-top:1px solid #f0f1f4;
+    padding-top:7px;
+}
+
+.um-post-actions button{
+    flex:1;
+    border:0;
+    background:transparent;
+    color:#666c7a;
+    padding:8px 3px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.um-post-actions button span{
+    margin-left:3px;
+}
+
+.um-post-actions .um-save{
+    flex:0 0 40px;
+    font-size:19px;
+}
+
+/* CREATE COMMUNITY */
+
+.um-create-community{
+    position:fixed;
+    right:18px;
+    bottom:76px;
+    z-index:90;
+    border:0;
+    border-radius:22px;
+    padding:11px 15px;
+    background:linear-gradient(135deg,#5968ff,#ff4fa3);
+    color:#fff;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(89,104,255,.3);
+    cursor:pointer;
+}
+
+.um-create-community span{
+    margin-left:3px;
+}
+
+/* BOTTOM NAV */
+
+.um-bottom-nav{
+    position:fixed;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:min(680px,100%);
+    height:67px;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--um-line);
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 1fr 1fr;
+    align-items:center;
+    z-index:200;
+    box-shadow:0 -5px 20px rgba(0,0,0,.06);
+}
+
+.um-bottom-nav button{
+    height:100%;
+    border:0;
+    background:transparent;
+    color:#858a99;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    cursor:pointer;
+}
+
+.um-bottom-nav button span{
+    font-size:20px;
+    line-height:20px;
+}
+
+.um-bottom-nav button small{
+    font-size:9px;
+}
+
+.um-bottom-nav button.active{
+    color:#5968ff;
+    font-weight:700;
+}
+
+.um-bottom-nav .um-main-plus{
+    width:50px;
+    height:50px;
+    margin:auto;
+    border-radius:17px;
+    background:linear-gradient(135deg,#5968ff,#ff4fa3);
+    color:#fff;
+    font-size:30px;
+    box-shadow:0 8px 20px rgba(89,104,255,.3);
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .um-home-header{
+        padding:0 13px;
+    }
+
+    .um-brand-name{
+        font-size:18px;
+    }
+
+    .um-header-icon,
+    .um-avatar-button{
+        width:35px;
+        height:35px;
+    }
+
+    .um-university{
+        margin-left:10px;
+        margin-right:10px;
+    }
+
+    .um-post-image{
+        height:210px;
+    }
+
+    .um-create-community{
+        right:12px;
+        bottom:75px;
+    }
+
+}
+</style>
+
+<script>
+(function(){
+    let oldVersion=null;
+
+    async function watch(){
+        try{
+            const r=await fetch("/version?t="+Date.now(),{
+                cache:"no-store"
+            });
+
+            const v=await r.text();
+
+            if(oldVersion===null){
+                oldVersion=v;
+            }else if(v!==oldVersion){
+                location.reload();
+            }
+        }catch(e){}
+    }
+
+    setInterval(watch,500);
+    watch();
+})();
+</script>
+
+
+<script>
+function openCreate(){
+    document.getElementById("createBox").style.display="flex";
+}
+
+function closeCreate(){
+    document.getElementById("createBox").style.display="none";
+}
+
+async function createCommunity(){
+
+    const name =
+        document.getElementById("communityName").value.trim();
+
+    const desc =
+        document.getElementById("communityDesc").value.trim();
+
+    if(!name){
+        alert("İcmanın adını yaz!");
+        return;
+    }
+
+    try{
+
+        const response = await fetch("/api/communities", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                name:name,
+                description:desc
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            alert("❌ " + (data.error || "Xəta baş verdi"));
+            return;
+        }
+
+        closeCreate();
+
+        document.getElementById("communityName").value="";
+        document.getElementById("communityDesc").value="";
+
+        await loadCommunities();
+
+        alert("✅ İcma yaradıldı!");
+
+    }catch(error){
+
+        alert("❌ Serverlə əlaqə qurulmadı.");
+
+    }
+}
+
+async function loadCommunities(){
+
+    try{
+
+        const response =
+            await fetch("/api/communities?_=" + Date.now());
+
+        const communities =
+            await response.json();
+
+        const container =
+            document.querySelector(".communities");
+
+        container.innerHTML = "";
+
+        communities.forEach(c => {
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            card.innerHTML = `
+                <div class="card-icon">👥</div>
+
+                <h3>${escapeHtml(c.name)}</h3>
+
+                <div class="members">
+                    ${escapeHtml(c.description || "Tələbə icması")}
+                </div>
+            `;
+
+            card.onclick = function(){
+                window.location.href =
+                    "/community/" + c.id;
+            };
+
+            container.appendChild(card);
+        });
+
+    }catch(error){
+
+        console.log("İcmalar yüklənmədi.");
+
+    }
+}
+
+function escapeHtml(text){
+
+    const div = document.createElement("div");
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+loadCommunities();
+
+let authMode = "login";
+
+
+function openAuth(){
+
+    const box = document.getElementById("authBox");
+
+    if(!box){
+
+        alert("❌ authBox tapılmadı!");
+
+        return;
+    }
+
+    box.style.display = "flex";
+
+    checkMe();
+
+}
+
+
+function closeAuth(){
+
+    document.getElementById("authBox").style.display = "none";
+
+}
+
+
+function showLogin(){
+
+    authMode = "login";
+
+    document.getElementById("authTitle").textContent =
+        "UniMəkan-a giriş";
+
+    document.getElementById("loginTab")
+        .classList.add("active");
+
+    document.getElementById("registerTab")
+        .classList.remove("active");
+
+    document.getElementById("authSubmit")
+        .textContent = "Daxil ol";
+
+    document.getElementById("authError")
+        .textContent = "";
+
+}
+
+
+function showRegister(){
+
+    authMode = "register";
+
+    document.getElementById("authTitle").textContent =
+        "Yeni hesab yarat";
+
+    document.getElementById("registerTab")
+        .classList.add("active");
+
+    document.getElementById("loginTab")
+        .classList.remove("active");
+
+    document.getElementById("authSubmit")
+        .textContent = "Qeydiyyatdan keç";
+
+    document.getElementById("authError")
+        .textContent = "";
+
+}
+
+
+async function submitAuth(){
+
+    const username =
+        document.getElementById("authUsername")
+            .value.trim();
+
+    const password =
+        document.getElementById("authPassword")
+            .value;
+
+    const error =
+        document.getElementById("authError");
+
+    if(!username || !password){
+
+        error.textContent =
+            "İstifadəçi adı və şifrəni yaz.";
+
+        return;
+    }
+
+    const endpoint =
+        authMode === "login"
+        ? "/api/login"
+        : "/api/register";
+
+    try{
+
+        const response = await fetch(
+            endpoint,
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    username:username,
+                    password:password
+                })
+            }
+        );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            error.textContent =
+                data.error || "Xəta baş verdi.";
+
+            return;
+        }
+
+        document.getElementById("authUsername")
+            .value = "";
+
+        document.getElementById("authPassword")
+            .value = "";
+
+        await updateProfile();
+
+        closeAuth();
+
+        alert(
+            authMode === "login"
+            ? "✅ Giriş edildi!"
+            : "✅ Hesab yaradıldı!"
+        );
+
+    }catch(e){
+
+        error.textContent =
+            "❌ Serverlə əlaqə qurulmadı.";
+
+    }
+
+}
+
+
+async function checkMe(){
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        if(data.logged_in){
+
+            showUser(data.username);
+
+        }else{
+
+            showAuthForm();
+
+        }
+
+    }catch(e){
+
+        showAuthForm();
+
+    }
+
+}
+
+
+async function showUser(username){
+
+    document.getElementById("authTitle")
+        .textContent = "Profil";
+
+    document.getElementById("authTabs")
+        .style.display = "none";
+
+    document.getElementById("authForm")
+        .style.display = "none";
+
+    document.getElementById("userBox")
+        .style.display = "block";
+
+    const userName =
+        document.getElementById("userName");
+
+    userName.textContent =
+        "@" + username;
+
+    try{
+
+        const response =
+            await fetch("/api/profile", {
+                cache:"no-store"
+            });
+
+        const profile =
+            await response.json();
+
+        if(!response.ok){
+            return;
+        }
+
+        userName.textContent =
+            "@" + profile.username;
+
+        const bio =
+            document.getElementById("profileBio");
+
+        if(bio){
+            bio.textContent =
+                profile.bio ||
+                "UniMəkan istifadəçisi 🎓";
+        }
+
+        const studentInfo =
+            document.getElementById("studentInfo");
+
+        if(studentInfo){
+
+            const items = [];
+
+            if(profile.university){
+                items.push(
+                    "🎓 " + profile.university
+                );
+            }
+
+            if(profile.faculty){
+                items.push(
+                    "🏛️ " + profile.faculty
+                );
+            }
+
+            if(profile.major){
+                items.push(
+                    "📚 " + profile.major
+                );
+            }
+
+            if(profile.course){
+                items.push(
+                    "🧑‍🎓 " + profile.course + " kurs"
+                );
+            }
+
+            if(profile.city){
+                items.push(
+                    "📍 " + profile.city
+                );
+            }
+
+            studentInfo.innerHTML =
+                items.join("<br>");
+
+            studentInfo.style.display =
+                items.length ? "block" : "none";
+        }
+
+        const count =
+            document.getElementById("communityCount");
+
+        if(count){
+            count.textContent =
+                profile.community_count || 0;
+        }
+
+        const created =
+            document.getElementById("profileCreated");
+
+        if(created){
+
+            const date =
+                profile.created_at
+                    ? String(profile.created_at).split(" ")[0]
+                    : "-";
+
+            created.textContent =
+                date;
+        }
+
+        const avatar =
+            document.getElementById("profileAvatar");
+
+        if(avatar){
+
+            avatar.innerHTML = "";
+
+            if(profile.avatar){
+
+                const img =
+                    document.createElement("img");
+
+                img.src =
+                    profile.avatar;
+
+                img.style.cssText =
+                    "width:100%;height:100%;object-fit:cover;";
+
+                img.onerror =
+                    function(){
+                        avatar.innerHTML = "👤";
+                    };
+
+                avatar.appendChild(img);
+
+            }else{
+
+                avatar.textContent = "👤";
+
+            }
+        }
+
+    }catch(error){
+
+        console.log(
+            "Profil məlumatı yüklənmədi.",
+            error
+        );
+
+    }
+}
+
+function showAuthForm(){
+
+    document.getElementById("authTabs")
+        .style.display = "flex";
+
+    document.getElementById("authForm")
+        .style.display = "block";
+
+    document.getElementById("userBox")
+        .style.display = "none";
+
+}
+
+
+async function updateProfile(){
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        const profile =
+            document.querySelector(".profile-btn");
+
+        if(data.logged_in){
+
+            profile.textContent = "👤";
+
+            profile.title =
+                data.username;
+
+        }else{
+
+            profile.textContent = "👤";
+
+        }
+
+    }catch(e){}
+
+}
+
+
+async function changeUsername(){
+
+    const input =
+        document.getElementById("newUsername");
+
+    const error =
+        document.getElementById("usernameError");
+
+    const username =
+        input.value.trim();
+
+    error.textContent = "";
+
+    if(username.length < 3){
+
+        error.textContent =
+            "Username ən azı 3 simvol olmalıdır.";
+
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch("/api/profile/username", {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    username: username
+                })
+            });
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            error.textContent =
+                "❌ " +
+                (data.error || "Xəta baş verdi.");
+
+            return;
+        }
+
+        input.value = "";
+
+        error.style.color = "#7dffad";
+        error.textContent =
+            "✅ Username dəyişdirildi.";
+
+        await showUser(data.username);
+
+    }catch(error){
+
+        error.textContent =
+            "❌ Serverlə əlaqə qurulmadı.";
+
+    }
+}
+
+
+async function logout(){
+
+    await fetch(
+        "/api/logout",
+        {
+            method:"POST"
+        }
+    );
+
+    closeAuth();
+
+    updateProfile();
+
+    alert("🚪 Çıxış edildi.");
+
+}
+
+
+updateProfile();
+
+
+async function openDMList(){
+
+    const box =
+        document.getElementById("dmListBox");
+
+    box.style.display = "flex";
+
+    await loadDMList();
+
+}
+
+
+function closeDMList(){
+
+    document.getElementById(
+        "dmListBox"
+    ).style.display = "none";
+
+}
+
+
+async function loadDMList(){
+
+    const list =
+        document.getElementById("dmList");
+
+    list.innerHTML =
+        '<div style="color:#8993a5;text-align:center;padding:25px;">Söhbətlər yüklənir...</div>';
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/dm",
+                {
+                    cache:"no-store"
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            if(response.status === 401){
+
+                list.innerHTML =
+                    '<div style="text-align:center;padding:25px;color:#8993a5;">🔐 Mesajlara baxmaq üçün giriş et.</div>';
+
+                return;
+            }
+
+            throw new Error(
+                data.error ||
+                "Mesajlar yüklənmədi."
+            );
+        }
+
+        if(!data.length){
+
+            list.innerHTML =
+                '<div style="text-align:center;padding:25px;color:#8993a5;">💬 Hələ heç bir söhbətin yoxdur.</div>';
+
+            return;
+        }
+
+        list.innerHTML = "";
+
+        data.forEach(chat => {
+
+            const item =
+                document.createElement("div");
+
+            item.style.cssText =
+                "display:flex;align-items:center;gap:12px;padding:13px 8px;border-bottom:1px solid #202532;cursor:pointer;border-radius:10px;";
+
+            const avatar =
+                document.createElement("div");
+
+            avatar.style.cssText =
+                "width:43px;height:43px;border-radius:50%;background:#202735;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;";
+
+            avatar.textContent = "👤";
+
+            if(chat.avatar){
+
+                const img =
+                    document.createElement("img");
+
+                img.src = chat.avatar;
+
+                img.style.cssText =
+                    "width:100%;height:100%;object-fit:cover;";
+
+                avatar.textContent = "";
+                avatar.appendChild(img);
+            }
+
+            const info =
+                document.createElement("div");
+
+            info.style.cssText =
+                "flex:1;min-width:0;";
+
+            const name =
+                document.createElement("div");
+
+            name.style.fontWeight = "700";
+            name.textContent = chat.username;
+
+            const last =
+                document.createElement("div");
+
+            last.style.cssText =
+                "font-size:13px;color:#8993a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;";
+
+            last.textContent =
+                chat.last_message ||
+                "Söhbət başladı.";
+
+            info.appendChild(name);
+            info.appendChild(last);
+
+            item.appendChild(avatar);
+            item.appendChild(info);
+
+            item.onclick = function(){
+
+                window.location.href =
+                    "/dm/" +
+                    chat.conversation_id;
+
+            };
+
+            list.appendChild(item);
+
+        });
+
+    }catch(error){
+
+        console.error(
+            "DM siyahısı:",
+            error
+        );
+
+        list.innerHTML =
+            '<div style="text-align:center;padding:25px;color:#ff7d8a;">❌ Söhbətlər yüklənmədi.</div>';
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const dmButton =
+        document.getElementById("dmButton");
+
+    if(dmButton){
+
+        dmButton.addEventListener(
+            "click",
+            function(){
+
+                openDMList();
+
+            }
+        );
+
+    }
+
+});
+
+window.addEventListener("load", function(){
+
+    const editBtn =
+        document.getElementById("editProfileButton");
+
+    if(editBtn){
+        editBtn.addEventListener(
+            "click",
+            function(){
+                openEditProfile();
+            }
+        );
+    }
+
+    const btn =
+        document.getElementById("dmButton");
+
+    if(!btn){
+        console.error("DM BUTTON TAPILMADI");
+        return;
+    }
+
+
+
+});
+</script>
+
+
+
+
+
+<div
+    id="editProfileBox"
+    class="profile-modal"
+    style="display:none;">
+
+    <div class="profile-card">
+
+        <button
+            class="profile-close"
+            onclick="closeEditProfile()">
+            ×
+        </button>
+
+        <div style="
+            font-size:21px;
+            font-weight:700;
+            margin-bottom:20px;">
+            ✏️ Profili redaktə et
+        </div>
+
+        <div style="
+            text-align:center;
+            margin-bottom:20px;">
+
+            <div
+                id="editAvatarPreview"
+                style="
+                    width:86px;
+                    height:86px;
+                    margin:auto;
+                    border-radius:50%;
+                    background:linear-gradient(135deg,#6c7cff,#9b6cff);
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    overflow:hidden;
+                    font-size:38px;">
+                👤
+            </div>
+
+        </div>
+
+        <input
+            type="file"
+            id="editAvatar"
+            accept="image/jpeg,image/png,image/webp"
+            style="display:none;">
+
+        <button
+            type="button"
+            onclick="document.getElementById('editAvatar').click()"
+            style="
+                width:100%;
+                padding:13px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                cursor:pointer;
+                font-weight:700;">
+            📷 Qalereyadan şəkil seç
+        </button>
+
+        <div
+            id="selectedAvatarName"
+            style="
+                color:#8993a5;
+                font-size:12px;
+                text-align:center;
+                margin-top:8px;">
+        </div>
+
+        <textarea
+            id="editBio"
+            maxlength="160"
+            placeholder="Bio yaz..."
+            style="
+                width:100%;
+                min-height:90px;
+                margin-top:10px;
+                padding:13px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;
+                resize:none;"></textarea>
+
+        <input
+            id="editUniversity"
+            maxlength="100"
+            placeholder="🎓 Universitet"
+            style="
+                width:100%;
+                padding:13px;
+                margin-top:10px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;">
+
+        <input
+            id="editFaculty"
+            maxlength="100"
+            placeholder="🏛️ Fakültə"
+            style="
+                width:100%;
+                padding:13px;
+                margin-top:10px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;">
+
+        <input
+            id="editMajor"
+            maxlength="100"
+            placeholder="📚 İxtisas"
+            style="
+                width:100%;
+                padding:13px;
+                margin-top:10px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;">
+
+        <input
+            id="editCourse"
+            maxlength="30"
+            placeholder="🧑‍🎓 Kurs"
+            style="
+                width:100%;
+                padding:13px;
+                margin-top:10px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;">
+
+        <input
+            id="editCity"
+            maxlength="80"
+            placeholder="📍 Şəhər"
+            style="
+                width:100%;
+                padding:13px;
+                margin-top:10px;
+                border-radius:12px;
+                border:1px solid #293141;
+                background:#080b12;
+                color:white;
+                outline:none;">
+
+        <div
+            id="editProfileError"
+            style="
+                color:#ff7b7b;
+                font-size:13px;
+                margin-top:10px;">
+        </div>
+
+        <button
+            class="submit"
+            onclick="saveProfile()"
+            style="
+                width:100%;
+                margin-top:12px;">
+            💾 Yadda saxla
+        </button>
+
+        <button
+            type="button"
+            onclick="deleteAvatar()"
+            style="
+                width:100%;
+                margin-top:10px;
+                padding:13px;
+                border-radius:12px;
+                border:1px solid #5b2930;
+                background:#241216;
+                color:#ff8b96;
+                cursor:pointer;
+                font-weight:700;">
+            🗑️ Şəkli sil
+        </button>
+
+    </div>
+</div>
+
+
+<script>
+
+async function openEditProfile(){
+
+    const box =
+        document.getElementById("editProfileBox");
+
+    if(!box){
+        alert("❌ editProfileBox tapılmadı!");
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch("/api/profile");
+
+        const profile =
+            await response.json();
+
+        if(!response.ok){
+            alert(
+                profile.error ||
+                "Profil məlumatları alınmadı."
+            );
+            return;
+        }
+
+        const bio =
+            document.getElementById("editBio");
+
+        const university =
+            document.getElementById("editUniversity");
+
+        const faculty =
+            document.getElementById("editFaculty");
+
+        const major =
+            document.getElementById("editMajor");
+
+        const course =
+            document.getElementById("editCourse");
+
+        const city =
+            document.getElementById("editCity");
+
+        if(bio)
+            bio.value = profile.bio || "";
+
+        if(university)
+            university.value =
+                profile.university || "";
+
+        if(faculty)
+            faculty.value =
+                profile.faculty || "";
+
+        if(major)
+            major.value =
+                profile.major || "";
+
+        if(course)
+            course.value =
+                profile.course || "";
+
+        if(city)
+            city.value =
+                profile.city || "";
+
+        box.style.display = "flex";
+
+    }catch(error){
+
+        console.error(
+            "Profil məlumatları yüklənmədi:",
+            error
+        );
+
+        alert("❌ Profil məlumatları yüklənmədi.");
+
+    }
+
+}
+
+
+function closeEditProfile(){
+
+    const box =
+        document.getElementById(
+            "editProfileBox"
+        );
+
+    if(box){
+        box.style.display = "none";
+    }
+}
+
+
+async function saveProfile(){
+
+    const bio =
+        document.getElementById("editBio").value.trim();
+
+    const university =
+        document.getElementById("editUniversity").value.trim();
+
+    const faculty =
+        document.getElementById("editFaculty").value.trim();
+
+    const major =
+        document.getElementById("editMajor").value.trim();
+
+    const course =
+        document.getElementById("editCourse").value.trim();
+
+    const city =
+        document.getElementById("editCity").value.trim();
+
+    const avatarInput =
+        document.getElementById("editAvatar");
+
+    const error =
+        document.getElementById("editProfileError");
+
+    const formData =
+        new FormData();
+
+    formData.append("bio", bio);
+    formData.append("university", university);
+    formData.append("faculty", faculty);
+    formData.append("major", major);
+    formData.append("course", course);
+    formData.append("city", city);
+
+    if(
+        avatarInput &&
+        avatarInput.files &&
+        avatarInput.files.length > 0
+    ){
+        formData.append(
+            "avatar",
+            avatarInput.files[0]
+        );
+    }
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/profile/edit",
+                {
+                    method:"POST",
+                    body:formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if(!response.ok){
+
+            if(error){
+                error.textContent =
+                    data.error ||
+                    "Xəta baş verdi.";
+            }
+
+            return;
+        }
+
+        if(error){
+            error.textContent = "";
+        }
+
+        closeEditProfile();
+
+        await updateProfile();
+
+        const currentProfile =
+            await fetch("/api/profile");
+
+        const profile =
+            await currentProfile.json();
+
+        if(profile.username){
+            await showUser(profile.username);
+        }
+
+    }catch(e){
+
+        console.error(e);
+
+        if(error){
+            error.textContent =
+                "Server xətası.";
+        }
+
+    }
+
+}
+
+</script>
+
+
+<script>
+let globalSearchTimer = null;
+
+function toggleGlobalSearch(){
+
+    const panel =
+        document.getElementById("globalSearchPanel");
+
+    const input =
+        document.getElementById("globalSearchInput");
+
+    if(!panel){
+        return;
+    }
+
+    const opening =
+        panel.style.display !== "block";
+
+    panel.style.display =
+        opening ? "block" : "none";
+
+    if(opening && input){
+        input.focus();
+    }
+}
+
+
+async function searchGlobalUsers(value){
+
+    const results =
+        document.getElementById("globalSearchResults");
+
+    if(!results){
+        return;
+    }
+
+    value =
+        String(value || "").trim();
+
+    clearTimeout(globalSearchTimer);
+
+    if(!value){
+
+        results.innerHTML = "";
+
+        return;
+    }
+
+    results.innerHTML =
+        '<div style="padding:10px;color:#8f99aa;font-size:13px;">🔍 Axtarılır...</div>';
+
+    globalSearchTimer =
+        setTimeout(async function(){
+
+            try{
+
+                const response =
+                    await fetch(
+                        "/api/users/" +
+                        encodeURIComponent(value),
+                        {
+                            method:"GET",
+                            cache:"no-store",
+                            headers:{
+                                "Accept":"application/json"
+                            }
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if(!response.ok){
+
+                    results.innerHTML =
+                        '<div style="padding:10px;color:#8f99aa;font-size:13px;">👤 İstifadəçi tapılmadı</div>';
+
+                    return;
+                }
+
+
+                const result =
+                    document.createElement("div");
+
+                result.className =
+                    "global-search-result";
+
+
+                const avatar =
+                    document.createElement("div");
+
+                avatar.className =
+                    "global-search-avatar";
+
+
+                if(data.avatar){
+
+                    const img =
+                        document.createElement("img");
+
+                    img.src =
+                        data.avatar;
+
+                    img.alt =
+                        "Avatar";
+
+                    img.onerror =
+                        function(){
+
+                            avatar.innerHTML =
+                                "👤";
+
+                        };
+
+                    avatar.appendChild(img);
+
+                }else{
+
+                    avatar.textContent =
+                        "👤";
+
+                }
+
+
+                const info =
+                    document.createElement("div");
+
+
+                const name =
+                    document.createElement("div");
+
+                name.className =
+                    "global-search-name";
+
+                name.textContent =
+                    data.username ||
+                    "İstifadəçi";
+
+
+                const details =
+                    document.createElement("div");
+
+                details.className =
+                    "global-search-info";
+
+
+                const parts = [];
+
+
+                if(data.university){
+                    parts.push(
+                        "🎓 " + data.university
+                    );
+                }
+
+                if(data.major){
+                    parts.push(
+                        "📚 " + data.major
+                    );
+                }
+
+                if(data.city){
+                    parts.push(
+                        "📍 " + data.city
+                    );
+                }
+
+
+                details.textContent =
+                    parts.length
+                    ? parts.join(" • ")
+                    : "Profilə bax";
+
+
+                info.appendChild(name);
+
+                info.appendChild(details);
+
+
+                result.appendChild(avatar);
+
+                result.appendChild(info);
+
+
+                result.onclick =
+                    function(){
+
+                        const panel =
+                            document.getElementById(
+                                "globalSearchPanel"
+                            );
+
+                        const input =
+                            document.getElementById(
+                                "globalSearchInput"
+                            );
+
+                        if(panel){
+                            panel.style.display =
+                                "none";
+                        }
+
+                        if(input){
+                            input.value = "";
+                        }
+
+                        results.innerHTML = "";
+
+
+                        /*
+                         * Əsas səhifədə profil sistemi
+                         * varsa birbaşa açılır.
+                         */
+                        if(typeof openProfile === "function"){
+
+                            openProfile(data.id);
+
+                        }else{
+
+                            /*
+                             * Profil funksiyası bu səhifədə
+                             * yoxdursa community profilinə keç.
+                             */
+                            window.location.href =
+                                "/community/1?profile=" +
+                                data.id;
+
+                        }
+
+                    };
+
+
+                results.innerHTML = "";
+
+                results.appendChild(result);
+
+
+            }catch(error){
+
+                console.error(
+                    "GLOBAL USER SEARCH ERROR:",
+                    error
+                );
+
+                results.innerHTML =
+                    '<div style="padding:10px;color:#ff7d7d;font-size:13px;">❌ Axtarış zamanı xəta baş verdi</div>';
+
+            }
+
+        }, 300);
+}
+
+
+/*
+ * Axtarış panelindən kənara klikləyəndə bağla.
+ */
+document.addEventListener(
+    "click",
+    function(event){
+
+        const wrap =
+            document.querySelector(
+                ".global-search-wrap"
+            );
+
+        const panel =
+            document.getElementById(
+                "globalSearchPanel"
+            );
+
+        if(
+            wrap &&
+            panel &&
+            !wrap.contains(event.target)
+        ){
+
+            panel.style.display =
+                "none";
+
+        }
+
+    }
+);
+</script>
+
+</body>
+</html>
+
+<style>
+
+/* ===== UNIMƏKAN UI 2.0 HEADER ===== */
+
+.main-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:14px 0 30px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.brand-mark{
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:#151b26;
+    border:1px solid #293141;
+    font-size:21px;
+    box-shadow:0 8px 25px rgba(0,0,0,.22);
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.brand-text strong{
+    font-size:20px;
+    letter-spacing:-.4px;
+}
+
+.brand-text span{
+    color:#727d91;
+    font-size:11px;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.header-action,
+.header-profile,
+.global-search-button{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    border:1px solid #293141;
+    background:#111620;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.18s ease;
+    font-size:17px;
+}
+
+.header-action:hover,
+.header-profile:hover,
+.global-search-button:hover{
+    background:#1a2130;
+    border-color:#3b4659;
+    transform:translateY(-1px);
+}
+
+.header-profile{
+    border-radius:50%;
+    margin-left:3px;
+}
+
+@media(max-width:600px){
+
+    .main-header{
+        padding-top:8px;
+        padding-bottom:20px;
+    }
+
+    .brand-text span{
+        display:none;
+    }
+
+    .brand-text strong{
+        font-size:18px;
+    }
+
+    .brand-mark{
+        width:40px;
+        height:40px;
+        border-radius:12px;
+    }
+
+    .header-actions{
+        gap:5px;
+    }
+
+    .header-action,
+    .header-profile,
+    .global-search-button{
+        width:39px;
+        height:39px;
+        border-radius:12px;
+        font-size:16px;
+    }
+
+    .header-profile{
+        border-radius:50%;
+    }
+
+}
+
+</style>
+
+<style>
+
+/* ===== UNIMƏKAN UI 2.1 HERO ===== */
+
+.hero{
+    position:relative;
+    padding:55px 0 35px;
+}
+
+.hero-content{
+    max-width:820px;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:#111620;
+    border:1px solid #293141;
+    color:#9da7b8;
+    font-size:12px;
+    margin-bottom:22px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#64df91;
+    box-shadow:0 0 12px rgba(100,223,145,.6);
+}
+
+.hero h1{
+    max-width:780px;
+    font-size:clamp(43px,7vw,78px);
+    line-height:.98;
+    letter-spacing:-3px;
+    margin:0;
+}
+
+.hero h1 span{
+    display:block;
+    color:#788398;
+}
+
+.hero p{
+    max-width:650px;
+    color:#929cad;
+    font-size:18px;
+    line-height:1.65;
+    margin:24px 0 28px;
+}
+
+.hero-search{
+    position:relative;
+    max-width:700px;
+}
+
+.hero-search > span{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:2;
+    font-size:17px;
+    pointer-events:none;
+}
+
+.hero-search .search{
+    padding-left:50px;
+    height:58px;
+    border-radius:17px;
+    background:#111620;
+    border:1px solid #293141;
+    transition:.2s;
+}
+
+.hero-search .search:focus{
+    border-color:#5969ff;
+    box-shadow:0 0 0 4px rgba(89,105,255,.08);
+}
+
+.hero-stats{
+    display:flex;
+    gap:34px;
+    margin-top:28px;
+}
+
+.hero-stats div{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.hero-stats strong{
+    font-size:17px;
+}
+
+.hero-stats span{
+    color:#737e91;
+    font-size:11px;
+}
+
+
+/* ===== COMMUNITY SECTION ===== */
+
+.section{
+    margin-top:55px;
+}
+
+.section-head{
+    margin-bottom:18px;
+}
+
+.section-kicker{
+    color:#68748a;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    margin-bottom:5px;
+}
+
+.section-title{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.see-all{
+    border:0;
+    background:transparent;
+    color:#8f99aa;
+    cursor:pointer;
+    padding:8px 0;
+    font-size:13px;
+}
+
+
+/* ===== COMMUNITY CARDS ===== */
+
+.communities{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:14px;
+}
+
+.communities .card{
+    position:relative;
+    overflow:hidden;
+    min-height:190px;
+    padding:20px;
+    border-radius:19px;
+    background:linear-gradient(
+        145deg,
+        #121823,
+        #0e131c
+    );
+    border:1px solid #293141;
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.communities .card::after{
+    content:"";
+    position:absolute;
+    width:110px;
+    height:110px;
+    right:-45px;
+    top:-45px;
+    border-radius:50%;
+    background:rgba(91,105,255,.08);
+    pointer-events:none;
+}
+
+.communities .card:hover{
+    transform:translateY(-4px);
+    border-color:#414d62;
+    box-shadow:0 18px 40px rgba(0,0,0,.25);
+}
+
+.card-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    background:#202735;
+    border:1px solid #303b50;
+    font-size:24px;
+    margin-bottom:22px;
+}
+
+.card h3{
+    margin:0 0 8px;
+    font-size:18px;
+    letter-spacing:-.2px;
+}
+
+.members{
+    color:#7f8a9d;
+    font-size:13px;
+}
+
+.create{
+    gap:7px;
+    margin-top:15px;
+    border:1px solid #293141;
+    background:#111620;
+    color:#f5f7fb;
+    transition:.2s;
+}
+
+.create:hover{
+    opacity:1;
+    background:#171e2a;
+    border-color:#3d485d;
+}
+
+.create span{
+    font-size:19px;
+}
+
+
+/* ===== MOBILE ===== */
+
+@media(max-width:650px){
+
+    .hero{
+        padding:35px 0 20px;
+    }
+
+    .hero h1{
+        font-size:43px;
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:16px;
+        margin:18px 0 22px;
+    }
+
+    .hero-search .search{
+        height:53px;
+    }
+
+    .hero-stats{
+        gap:22px;
+        margin-top:22px;
+    }
+
+    .communities{
+        grid-template-columns:1fr;
+    }
+
+    .communities .card{
+        min-height:155px;
+    }
+
+}
+
+</style>
+
+<style>
+
+/* =====================================================
+   UNIMƏKAN DM UI 3.0
+   ===================================================== */
+
+#dmListBox{
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100vh !important;
+    padding:0 !important;
+    background:rgba(0,0,0,.72) !important;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    z-index:999999 !important;
+
+    display:none;
+    align-items:center !important;
+    justify-content:center !important;
+}
+
+#dmListBox .profile-card{
+    position:relative !important;
+
+    width:min(620px,94vw) !important;
+    height:min(760px,88vh) !important;
+
+    max-width:none !important;
+    max-height:none !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    overflow:hidden !important;
+
+    background:#0d1119 !important;
+    border:1px solid #293141 !important;
+    border-radius:26px !important;
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.65),
+        0 0 0 1px rgba(255,255,255,.02) !important;
+
+    display:flex !important;
+    flex-direction:column !important;
+}
+
+
+/* HEADER */
+
+#dmListBox .profile-card > div:first-of-type{
+    flex:none !important;
+
+    display:flex !important;
+    align-items:center !important;
+
+    height:72px !important;
+    margin:0 !important;
+    padding:0 22px !important;
+
+    border-bottom:1px solid #202735 !important;
+
+    font-size:20px !important;
+    font-weight:800 !important;
+
+    background:rgba(13,17,25,.96) !important;
+}
+
+
+/* CLOSE */
+
+#dmListBox .profile-close{
+    position:absolute !important;
+
+    right:16px !important;
+    top:15px !important;
+
+    width:40px !important;
+    height:40px !important;
+
+    border:1px solid #293141 !important;
+    border-radius:50% !important;
+
+    background:#171d28 !important;
+    color:#fff !important;
+
+    font-size:23px !important;
+    line-height:1 !important;
+
+    cursor:pointer !important;
+
+    z-index:20 !important;
+
+    transition:.18s ease;
+}
+
+#dmListBox .profile-close:hover{
+    background:#232b3a !important;
+    transform:rotate(90deg);
+}
+
+
+/* SEARCH BAR AREA */
+
+#dmListBox .profile-card::before{
+    content:"🔎  Söhbətlərdə axtar";
+
+    display:block;
+
+    margin:14px 16px 4px;
+    padding:12px 15px;
+
+    border-radius:13px;
+
+    background:#151b25;
+    border:1px solid #252e3d;
+
+    color:#788498;
+
+    font-size:13px;
+}
+
+
+/* LIST */
+
+#dmList{
+    flex:1 !important;
+
+    overflow-y:auto !important;
+
+    padding:8px 10px 18px !important;
+
+    scrollbar-width:thin;
+    scrollbar-color:#30394a transparent;
+}
+
+#dmList::-webkit-scrollbar{
+    width:6px;
+}
+
+#dmList::-webkit-scrollbar-thumb{
+    background:#30394a;
+    border-radius:10px;
+}
+
+
+/* EMPTY / LOADING */
+
+#dmList > div:not([style*="display:flex"]){
+    color:#7e899c !important;
+}
+
+
+/* CHAT ITEMS */
+
+#dmList > div[style*="display:flex"]{
+    position:relative;
+
+    margin:2px 0;
+
+    padding:12px 12px !important;
+
+    border:0 !important;
+    border-radius:15px !important;
+
+    transition:
+        background .16s ease,
+        transform .16s ease;
+
+    background:transparent !important;
+}
+
+#dmList > div[style*="display:flex"]:hover{
+    background:#161d28 !important;
+    transform:translateX(2px);
+}
+
+
+/* AVATAR */
+
+#dmList > div[style*="display:flex"] > div:first-child{
+    width:50px !important;
+    height:50px !important;
+    min-width:50px !important;
+
+    border-radius:50% !important;
+
+    background:#202735 !important;
+
+    border:1px solid #30394b !important;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.22);
+}
+
+
+/* NAME */
+
+#dmList > div[style*="display:flex"] > div:nth-child(2) > div:first-child{
+    color:#f4f6fa !important;
+
+    font-size:15px !important;
+    font-weight:750 !important;
+
+    line-height:1.3;
+}
+
+
+/* LAST MESSAGE */
+
+#dmList > div[style*="display:flex"] > div:nth-child(2) > div:last-child{
+    color:#7f8a9d !important;
+
+    font-size:13px !important;
+
+    margin-top:5px !important;
+
+    max-width:420px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    #dmListBox{
+        align-items:stretch !important;
+        justify-content:stretch !important;
+    }
+
+    #dmListBox .profile-card{
+        width:100vw !important;
+        height:100vh !important;
+
+        border-radius:0 !important;
+
+        border:0 !important;
+    }
+
+    #dmListBox .profile-card > div:first-of-type{
+        height:64px !important;
+        padding:0 18px !important;
+
+        font-size:19px !important;
+    }
+
+    #dmListBox .profile-close{
+        right:12px !important;
+        top:11px !important;
+    }
+
+    #dmList{
+        padding-left:7px !important;
+        padding-right:7px !important;
+    }
+
+    #dmList > div[style*="display:flex"]{
+        padding:13px 10px !important;
+    }
+
+}
+
+
+/* SMALL SCREEN POLISH */
+
+@media(max-width:380px){
+
+    #dmListBox .profile-card > div:first-of-type{
+        font-size:18px !important;
+    }
+
+    #dmList > div[style*="display:flex"] > div:first-child{
+        width:46px !important;
+        height:46px !important;
+        min-width:46px !important;
+    }
+
+}
+
+
+
+/* =========================================================
+   UNIMEKAN NEW HOME DESIGN
+   DESIGN ONLY
+   Mövcud JavaScript / API bağlantılarına toxunmur
+   ========================================================= */
+
+:root{
+    --um-blue:#0A84FF;
+    --um-pink:#FF2D92;
+    --um-bg:#fafafb;
+    --um-text:#111827;
+    --um-muted:rgba(0,0,0,.50);
+    --um-border:rgba(0,0,0,.06);
+}
+
+html,
+body{
+    background:var(--um-bg) !important;
+    color:var(--um-text) !important;
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif !important;
+}
+
+body{
+    min-height:100vh;
+}
+
+/* əsas container */
+
+.container{
+    width:100% !important;
+    max-width:1440px !important;
+    margin:0 auto !important;
+    padding:0 24px 40px !important;
+}
+
+/* header */
+
+header,
+.main-header{
+    position:sticky !important;
+    top:0 !important;
+    z-index:30 !important;
+
+    min-height:60px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+
+    padding:10px 18px !important;
+
+    background:rgba(255,255,255,.88) !important;
+    border-bottom:1px solid var(--um-border) !important;
+
+    backdrop-filter:blur(20px) !important;
+    -webkit-backdrop-filter:blur(20px) !important;
+}
+
+/* logo */
+
+.logo{
+    font-size:19px !important;
+    font-weight:800 !important;
+    letter-spacing:-.5px !important;
+    color:var(--um-text) !important;
+}
+
+.logo span{
+    color:var(--um-blue) !important;
+    opacity:1 !important;
+}
+
+/* profile / header icon */
+
+.profile{
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+}
+
+.icon{
+    width:38px !important;
+    height:38px !important;
+    border:0 !important;
+    border-radius:50% !important;
+    background:rgba(0,0,0,.04) !important;
+    color:var(--um-text) !important;
+}
+
+/* hero */
+
+.hero{
+    padding:38px 0 28px !important;
+}
+
+.hero h1{
+    color:var(--um-text) !important;
+    font-size:clamp(32px,5vw,54px) !important;
+    font-weight:800 !important;
+    letter-spacing:-2px !important;
+}
+
+.hero h1 span{
+    color:var(--um-blue) !important;
+}
+
+.hero p{
+    color:var(--um-muted) !important;
+    font-size:16px !important;
+    line-height:1.6 !important;
+}
+
+/* search */
+
+.search{
+    background:#fff !important;
+    color:var(--um-text) !important;
+    border:1px solid var(--um-border) !important;
+    border-radius:15px !important;
+    box-shadow:0 1px 2px rgba(0,0,0,.04) !important;
+}
+
+.search:focus{
+    border-color:rgba(10,132,255,.45) !important;
+    box-shadow:0 0 0 4px rgba(10,132,255,.10) !important;
+}
+
+/* sections */
+
+.section{
+    margin-top:32px !important;
+}
+
+.section-head{
+    margin-bottom:14px !important;
+}
+
+.section-title{
+    color:var(--um-text) !important;
+    font-size:18px !important;
+    font-weight:750 !important;
+}
+
+.see-all{
+    color:var(--um-blue) !important;
+}
+
+/* community cards */
+
+.communities{
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr)) !important;
+    gap:12px !important;
+}
+
+.card{
+    background:#fff !important;
+    border:1px solid var(--um-border) !important;
+    border-radius:20px !important;
+    padding:20px !important;
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.03) !important;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease !important;
+}
+
+.card:hover{
+    transform:translateY(-2px) !important;
+
+    border-color:rgba(10,132,255,.18) !important;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.07) !important;
+}
+
+.card-icon{
+    width:46px !important;
+    height:46px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    margin-bottom:14px !important;
+
+    border-radius:14px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10,132,255,.12),
+            rgba(255,45,146,.10)
+        ) !important;
+}
+
+.card h3{
+    color:var(--um-text) !important;
+}
+
+.members{
+    color:var(--um-muted) !important;
+}
+
+/* create button */
+
+.create{
+    border:0 !important;
+    border-radius:15px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--um-blue),
+            var(--um-pink)
+        ) !important;
+
+    color:#fff !important;
+
+    box-shadow:
+        0 8px 20px rgba(10,132,255,.20) !important;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease !important;
+}
+
+.create:hover{
+    opacity:1 !important;
+    transform:translateY(-1px) !important;
+    box-shadow:
+        0 12px 26px rgba(10,132,255,.25) !important;
+}
+
+/* feature cards */
+
+.features{
+    gap:12px !important;
+}
+
+.feature{
+    background:#fff !important;
+    border:1px solid var(--um-border) !important;
+    border-radius:20px !important;
+    box-shadow:0 1px 2px rgba(0,0,0,.03) !important;
+}
+
+/* buttons */
+
+button{
+    font-family:inherit !important;
+}
+
+button:not(.unstyled){
+    transition:
+        transform .15s ease,
+        opacity .15s ease,
+        background .15s ease !important;
+}
+
+button:active{
+    transform:scale(.97) !important;
+}
+
+/* mobile */
+
+@media(max-width:700px){
+
+    .container{
+        width:100% !important;
+        padding:
+            0 14px
+            calc(30px + env(safe-area-inset-bottom))
+            !important;
+    }
+
+    header,
+    .main-header{
+        padding:9px 12px !important;
+    }
+
+    .hero{
+        padding:28px 0 20px !important;
+    }
+
+    .hero h1{
+        font-size:36px !important;
+        letter-spacing:-1.5px !important;
+    }
+
+    .hero p{
+        font-size:14px !important;
+    }
+
+    .communities{
+        grid-template-columns:1fr !important;
+    }
+
+    .features{
+        grid-template-columns:1fr !important;
+    }
+
+    .card{
+        padding:17px !important;
+    }
+}
+
+/* desktop breathing room */
+
+@media(min-width:1000px){
+
+    .container{
+        padding-left:280px !important;
+        padding-right:280px !important;
+    }
+
+    .hero{
+        padding-top:48px !important;
+    }
+}
+
+/* selection */
+
+::selection{
+    background:rgba(10,132,255,.20);
+    color:var(--um-text);
+}
+
+
+
+/* =========================================================
+   HOME HEADER FINAL DESIGN
+   ONLY VISUAL
+   ========================================================= */
+
+.main-header,
+header{
+    min-height:72px !important;
+    height:72px !important;
+
+    padding:10px 18px !important;
+
+    background:#ffffff !important;
+
+    border-bottom:1px solid rgba(0,0,0,.055) !important;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.035) !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+
+    position:sticky !important;
+    top:0 !important;
+    z-index:100 !important;
+}
+
+/* HEADER LOGO */
+
+.main-header .logo,
+header .logo{
+    display:flex !important;
+    align-items:center !important;
+    gap:11px !important;
+
+    font-size:23px !important;
+    font-weight:800 !important;
+    letter-spacing:-.7px !important;
+
+    color:#111827 !important;
+
+    white-space:nowrap !important;
+}
+
+/* papaq / logo icon */
+
+.main-header .logo:first-letter,
+header .logo:first-letter{
+    font-size:27px !important;
+}
+
+/* HEADER ICONS */
+
+.main-header .icon,
+header .icon{
+    width:48px !important;
+    height:48px !important;
+
+    min-width:48px !important;
+
+    border-radius:15px !important;
+
+    background:#111722 !important;
+
+    border:1px solid rgba(0,0,0,.08) !important;
+
+    color:#ffffff !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    font-size:23px !important;
+
+    box-shadow:
+        0 5px 14px rgba(0,0,0,.10) !important;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        background .15s ease !important;
+}
+
+.main-header .icon:hover,
+header .icon:hover{
+    background:#171e2b !important;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.14) !important;
+
+    transform:translateY(-1px) !important;
+}
+
+.main-header .icon:active,
+header .icon:active{
+    transform:scale(.94) !important;
+}
+
+/* PROFILE AREA */
+
+.main-header .profile,
+header .profile{
+    display:flex !important;
+    align-items:center !important;
+
+    gap:9px !important;
+}
+
+/* HEADER MOBILE */
+
+@media(max-width:700px){
+
+    .main-header,
+    header{
+        height:72px !important;
+        min-height:72px !important;
+
+        padding:
+            10px 14px
+            !important;
+    }
+
+    .main-header .logo,
+    header .logo{
+        font-size:22px !important;
+        gap:9px !important;
+    }
+
+    .main-header .icon,
+    header .icon{
+        width:48px !important;
+        height:48px !important;
+        min-width:48px !important;
+
+        border-radius:15px !important;
+
+        font-size:22px !important;
+    }
+
+    .main-header .profile,
+    header .profile{
+        gap:7px !important;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media(max-width:390px){
+
+    .main-header,
+    header{
+        padding-left:10px !important;
+        padding-right:10px !important;
+    }
+
+    .main-header .logo,
+    header .logo{
+        font-size:20px !important;
+    }
+
+    .main-header .icon,
+    header .icon{
+        width:43px !important;
+        height:43px !important;
+        min-width:43px !important;
+
+        border-radius:14px !important;
+        font-size:20px !important;
+    }
+}
+
+/* =========================================================
+   HOME CONTENT STARTS UNDER HEADER
+   ========================================================= */
+
+.hero{
+    padding-top:42px !important;
+}
+
+@media(max-width:700px){
+
+    .hero{
+        padding-top:34px !important;
+    }
+}
+
+
+
+/* =========================================================
+   HOME MAIN FINAL DESIGN
+   ONLY VISUAL
+   ========================================================= */
+
+.hero{
+    max-width:760px !important;
+    margin:0 auto !important;
+    padding:55px 0 28px !important;
+}
+
+/* hero başlıq */
+
+.hero h1{
+    font-size:clamp(42px,7vw,68px) !important;
+    line-height:1.02 !important;
+    letter-spacing:-2.8px !important;
+    font-weight:850 !important;
+    color:#111827 !important;
+    margin:0 !important;
+}
+
+.hero h1 span{
+    display:block !important;
+    color:#0A84FF !important;
+}
+
+/* hero description */
+
+.hero p{
+    max-width:650px !important;
+
+    margin:
+        22px 0 30px
+        !important;
+
+    color:#737b88 !important;
+
+    font-size:17px !important;
+    line-height:1.65 !important;
+}
+
+/* SEARCH */
+
+.search{
+    height:62px !important;
+
+    padding:
+        0 22px
+        !important;
+
+    border-radius:18px !important;
+
+    background:#ffffff !important;
+
+    border:
+        1px solid rgba(0,0,0,.065)
+        !important;
+
+    box-shadow:
+        0 5px 22px rgba(0,0,0,.055)
+        !important;
+
+    font-size:16px !important;
+
+    color:#111827 !important;
+}
+
+.search::placeholder{
+    color:#9aa1ac !important;
+}
+
+.search:focus{
+    border-color:
+        rgba(10,132,255,.35)
+        !important;
+
+    box-shadow:
+        0 0 0 4px rgba(10,132,255,.08),
+        0 8px 25px rgba(0,0,0,.06)
+        !important;
+}
+
+/* SECTION */
+
+.section{
+    max-width:900px !important;
+    margin:
+        38px auto 0
+        !important;
+}
+
+/* SECTION HEADER */
+
+.section-head{
+    margin-bottom:15px !important;
+}
+
+.section-title{
+    font-size:20px !important;
+    font-weight:800 !important;
+    letter-spacing:-.4px !important;
+}
+
+.see-all{
+    color:#1785df !important;
+    font-weight:500 !important;
+}
+
+/* COMMUNITY GRID */
+
+.communities{
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px,1fr)
+        ) !important;
+
+    gap:15px !important;
+}
+
+/* COMMUNITY CARD */
+
+.card{
+    position:relative !important;
+    overflow:hidden !important;
+
+    min-height:210px !important;
+
+    padding:22px !important;
+
+    background:#ffffff !important;
+
+    border:
+        1px solid rgba(0,0,0,.055)
+        !important;
+
+    border-radius:22px !important;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.045)
+        !important;
+}
+
+.card::after{
+    content:"";
+
+    position:absolute;
+
+    width:130px;
+    height:130px;
+
+    right:-48px;
+    top:-48px;
+
+    border-radius:50%;
+
+    background:
+        rgba(10,132,255,.055);
+
+    pointer-events:none;
+}
+
+.card-icon{
+    position:relative;
+    z-index:1;
+
+    width:55px !important;
+    height:55px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    margin-bottom:18px !important;
+
+    border-radius:17px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #edf7ff,
+            #f8efff
+        ) !important;
+
+    border:
+        1px solid rgba(10,132,255,.10)
+        !important;
+}
+
+.card h3{
+    position:relative;
+    z-index:1;
+
+    margin:
+        0 0 8px
+        !important;
+
+    font-size:20px !important;
+    font-weight:750 !important;
+
+    color:#111827 !important;
+}
+
+.members{
+    position:relative;
+    z-index:1;
+
+    font-size:14px !important;
+    color:#8a919c !important;
+}
+
+/* CREATE */
+
+.create{
+    max-width:900px !important;
+
+    margin:
+        16px auto 0
+        !important;
+
+    height:55px !important;
+
+    padding:0 !important;
+
+    border-radius:17px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0A84FF,
+            #1677e8
+        ) !important;
+
+    box-shadow:
+        0 8px 22px rgba(10,132,255,.18)
+        !important;
+}
+
+/* FEATURES / STATS */
+
+.features{
+    max-width:900px !important;
+
+    grid-template-columns:
+        repeat(3,1fr)
+        !important;
+
+    gap:12px !important;
+
+    margin:
+        42px auto 0
+        !important;
+}
+
+.feature{
+    min-height:90px !important;
+
+    padding:16px !important;
+
+    background:transparent !important;
+
+    border:0 !important;
+
+    box-shadow:none !important;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .hero{
+        padding:
+            42px 0 22px
+            !important;
+    }
+
+    .hero h1{
+        font-size:43px !important;
+        letter-spacing:-2px !important;
+    }
+
+    .hero p{
+        font-size:16px !important;
+
+        margin:
+            18px 0 25px
+            !important;
+    }
+
+    .search{
+        height:60px !important;
+        border-radius:17px !important;
+    }
+
+    .section{
+        margin-top:34px !important;
+    }
+
+    .communities{
+        grid-template-columns:1fr !important;
+    }
+
+    .card{
+        min-height:210px !important;
+    }
+
+    .features{
+        grid-template-columns:
+            repeat(3,1fr)
+            !important;
+
+        gap:3px !important;
+
+        margin-top:28px !important;
+    }
+
+    .feature{
+        padding:
+            10px 4px
+            !important;
+
+        min-height:75px !important;
+    }
+}
+
+</style>
+
+<style>
+.um-nav-icon{
+    width:22px;
+    height:22px;
+    display:block;
+    object-fit:contain;
+}
+</style>
