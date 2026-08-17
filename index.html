@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniMəkan</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:system-ui; max-width:600px; margin:0 auto; padding:20px}
+textarea{width:100%; padding:10px; border:1px solid #ccc; border-radius:8px}
+button{background:black; color:white; padding:10px 20px; border-radius:8px; border:0; margin-top:8px}
+.post{border:1px solid #eee; padding:10px; border-radius:8px; margin-top:8px}
+</style>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000"></head>
+<body>
+<h1>UniMəkan 🎓</h1>
+<textarea id="content" rows="3" placeholder="Nə düşünürsən?"></textarea>
+<button onclick="createPost()">Paylaş</button>
+<div id="posts"></div>
+
+<script>
+const SUPABASE_URL = "https://lgnowwsxxvduuqtnoskk.supabase.co"
+const SUPABASE_KEY = "sb_publishable_3AFaIIEd-75XMbJ-a9hMEA_pByqkv_X"
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+
+async function loadPosts(){
+  const {data} = await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(20)
+  document.getElementById('posts').innerHTML = (data||[]).map(p=>`<div class=post>${p.content}</div>`).join('')
+}
+async function createPost(){
+  const c = document.getElementById('content').value
+  if(!c) return
+  await sb.from('posts').insert({content:c, user_id:'00000000-0000-0000-0000-000000000000'})
+  document.getElementById('content').value=''
+  loadPosts()
+}
+loadPosts()
+</script>
+</body>
+</html>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js') }
+</script>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js') }
+</script>
