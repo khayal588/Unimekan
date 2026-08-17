@@ -19,12 +19,10 @@ button{background:black; color:white; padding:10px 20px; border-radius:8px; bord
 <textarea id="content" rows="3" placeholder="Nə düşünürsən?"></textarea>
 <button onclick="createPost()">Paylaş</button>
 <div id="posts"></div>
-
 <script>
 const SUPABASE_URL = "https://lgnowwsxxvduuqtnoskk.supabase.co"
 const SUPABASE_KEY = "sb_publishable_3AFaIIEd-75XMbJ-a9hMEA_pByqkv_X"
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-
 async function loadPosts(){
   const {data} = await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(20)
   document.getElementById('posts').innerHTML = (data||[]).map(p=>`<div class=post>${p.content}</div>`).join('')
@@ -37,10 +35,7 @@ async function createPost(){
   loadPosts()
 }
 loadPosts()
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
 </html>
