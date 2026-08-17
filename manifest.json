@@ -1,20 +1,21 @@
 {
   "name": "UniMəkan",
   "short_name": "UniMəkan",
-  "description": "Tələbələr üçün sosial platforma",
-  "start_url": "/",
+  "description": "Azərbaycan tələbələri üçün universitet platforması",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

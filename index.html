@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UniMəkan</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:system-ui; max-width:600px; margin:0 auto; padding:20px}
@@ -11,7 +13,7 @@ textarea{width:100%; padding:10px; border:1px solid #ccc; border-radius:8px}
 button{background:black; color:white; padding:10px 20px; border-radius:8px; border:0; margin-top:8px}
 .post{border:1px solid #eee; padding:10px; border-radius:8px; margin-top:8px}
 </style>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000"></head>
+</head>
 <body>
 <h1>UniMəkan 🎓</h1>
 <textarea id="content" rows="3" placeholder="Nə düşünürsən?"></textarea>
@@ -35,12 +37,10 @@ async function createPost(){
   loadPosts()
 }
 loadPosts()
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
 </body>
 </html>
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js') }
-</script>
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js') }
-</script>
